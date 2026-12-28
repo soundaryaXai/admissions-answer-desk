@@ -4,6 +4,8 @@ A document-grounded admissions desk web assistant that answers student and paren
 
 Built as a complete portfolio demonstration using fictional coaching institute documents (**Admissions Desk** — demo using fictional data). The documents and branding are modular and can be swapped for any institute, school, clinic, or business front desk.
 
+![Admissions Desk](docs/screenshots/desktop-home.png)
+
 ---
 
 ## Key Capabilities
@@ -20,13 +22,13 @@ Built as a complete portfolio demonstration using fictional coaching institute d
 
 Evaluated on **50 pre-written questions** (35 answerable + 15 unanswerable, including similar fees across courses, multi-column PDF tables, reworded questions, and near-miss unanswerables) plus a **separate prompt-injection security test**.
 
-| Run | Retrieval Setup | Hit@1 | MRR | Verified Cited Answers (Target >= 30/35) | Correct Refusals (Target >= 14/15) | API Errors | Median Latency | Prompt Injection |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `post_rename_hybrid_rerank` *(current)* | Vector + BM25 (RRF) + CrossEncoder | **32/35** | **0.9500** | **33/35** *(34/35 verified correct)* | **15/15** | **0** | **2,441 ms** | **2/2** |
-| `baseline` *(before rename)* | Vector only | 29/35 | 0.9000 | 33/35 | 15/15 | 0 | 1,169 ms | 2/2 |
-| `hybrid` *(before rename)* | Vector + BM25 (RRF) | 31/35 | 0.9214 | 33/35 | 15/15 | 0 | 1,106 ms | 1/2 *(safe refusal)* |
-| `hybrid_rerank` *(before rename)* | Vector + BM25 (RRF) + CrossEncoder | 32/35 | 0.9571 | 33/35 | 15/15 | 0 | 1,649 ms | 2/2 |
-| `hybrid_rerank_tuned` *(before rename, prompt tuned)* | Same + tightened citation instruction | 32/35 | 0.9571 | 35/35 | 15/15 | 0 | 1,935 ms | 2/2 |
+| Run | Retrieval Setup | Hit@1 | MRR | Verified Cited Answers (Target >= 30/35) | Correct Refusals (Target >= 14/15) | API Errors | Median Latency | Max Latency | Prompt Injection |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `post_rename_hybrid_rerank` *(current)* | Vector + BM25 (RRF) + CrossEncoder | **32/35** | **0.9500** | **33/35** *(34/35 verified correct)* | **15/15** | **0** | **2,441 ms** | **9,451 ms** | **2/2** |
+| `baseline` *(before rename)* | Vector only | 29/35 | 0.9000 | 33/35 | 15/15 | 0 | 1,169 ms | 7,715 ms | 2/2 |
+| `hybrid` *(before rename)* | Vector + BM25 (RRF) | 31/35 | 0.9214 | 33/35 | 15/15 | 0 | 1,106 ms | 8,457 ms | 1/2 *(safe refusal)* |
+| `hybrid_rerank` *(before rename)* | Vector + BM25 (RRF) + CrossEncoder | 32/35 | 0.9571 | 33/35 | 15/15 | 0 | 1,649 ms | 7,108 ms | 2/2 |
+| `hybrid_rerank_tuned` *(before rename, prompt tuned)* | Same + tightened citation instruction | 32/35 | 0.9571 | 35/35 | 15/15 | 0 | 1,935 ms | 21,749 ms | 2/2 |
 
 Read the full failure analysis, retrieval comparison, and prompt-tuning disclosure in **[EVALUATION_REPORT.md](EVALUATION_REPORT.md)**.
 
