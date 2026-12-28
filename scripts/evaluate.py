@@ -61,7 +61,7 @@ def _mode_to_retrieval(mode: str) -> RetrievalMode:
         return "vector"
     if mode == "hybrid":
         return "hybrid"
-    if mode == "hybrid_rerank":
+    if mode in ("hybrid_rerank", "hybrid_rerank_tuned"):
         return "hybrid_rerank"
     raise ValueError(f"Unsupported mode: {mode}")
 

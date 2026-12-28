@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     # Retrieval & chunking
     embedding_model: str = "all-MiniLM-L6-v2"
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    retrieval_mode: str = "vector"  # vector | hybrid | hybrid_rerank
+    retrieval_mode: str = "hybrid_rerank"  # vector | hybrid | hybrid_rerank
     rrf_k: int = 60
     rerank_candidates: int = 12
     chunk_size: int = 700
