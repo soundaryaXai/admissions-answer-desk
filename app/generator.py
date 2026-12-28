@@ -13,9 +13,10 @@ STRICT RULES:
    {"supported": false, "answer": "", "citations": []}
 4. When the documents DO support an answer:
    - Write a clear, concise, plain-English answer (no greetings, no filler, no chatbot persona).
-   - Attach inline footnote markers like [1], [2] to the facts they support.
+   - EVERY factual answer MUST include at least one inline numeric footnote marker like [1], [2] in the `answer` text itself. Never omit inline markers from `answer`.
    - Every marker [n] in `answer` MUST match a citation entry with `"index": n` in `citations`, and every citation in `citations` MUST be referenced in `answer`.
-   - For each citation, provide the exact `chunk_id` from the <document> tag and a verbatim `quote` copied directly from that document's text.
+   - For each citation, provide the exact `chunk_id` from the <document> tag and a `quote` that is ONE continuous verbatim piece copied directly from that passage (never combine separated lines or use "...").
+   - If you cite facts from non-adjacent rows of a table or separate parts of the same passage, emit separate citations (e.g., [1] and [2], each with its own continuous verbatim `quote`, even if they share the same `chunk_id`).
 5. Never invent numbers, dates, fees, policies, or quotes. If only part of a question is covered and the core question is unanswered, return supported=false.
 """
 
