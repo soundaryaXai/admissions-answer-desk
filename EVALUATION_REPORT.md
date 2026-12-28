@@ -51,7 +51,22 @@ After removing the fictional academy name from all brochures, FAQ, UI, and test 
 
 ---
 
-## 3. Historical Runs (Before Rename — Pre-Rename Archive)
+## 3. Separate Unseen Holdout Evaluation (10 Questions, Run Once, Zero Tuning)
+
+To check generalization on fresh, naturally phrased questions written after all development and prompt tuning were finished, we ran 10 unseen holdout questions (`data/eval/unseen_questions.csv`: 8 answerable, 2 unanswerable) **once** on the default `hybrid_rerank` setup (`data/eval/unseen_10_results.json`). No prompts, retrieval settings, or expected answers were modified before or after the run.
+
+| Measure (Unseen 10-Question Holdout) | Actual |
+| --- | --- |
+| Verified cited answers (answerable) | **7 / 8** (`U01`–`U07`, including multi-page `U06` across `refund_policy.pdf` pages 1 and 2) |
+| Correct refusals (unanswerable) | **2 / 2** (`U08`, `U09`) |
+| Conservative refusal on answerable | **1 / 8** (`U10` — cryptocurrency not explicitly mentioned; model chose safe refusal over inferring from the accepted-methods list) |
+| Wrong / hallucinated answers | **0 / 10** |
+| Technical API errors | **0 / 10** |
+| Median / max response time | **6,109 ms** median / **17,443 ms** max |
+
+---
+
+## 4. Historical Runs (Before Rename — Pre-Rename Archive)
 
 These runs were executed before removing the fictional academy name (all fees, dates, and facts were identical). Archived raw JSON logs remain untouched in `data/eval/`.
 

@@ -32,6 +32,8 @@ Evaluated on **50 pre-written questions** (35 answerable + 15 unanswerable, incl
 
 Read the full failure analysis, retrieval comparison, and prompt-tuning disclosure in **[EVALUATION_REPORT.md](EVALUATION_REPORT.md)**.
 
+**Separate 10-question unseen holdout (run once, zero tuning):** `7/8` verified cited answers (`U01`–`U07`), `2/2` correct refusals (`U08`–`U09`), `1` conservative refusal on `U10` (cryptocurrency not explicitly named in the brochure), `0` wrong answers, `0` API errors (`6,109 ms` median / `17,443 ms` max).
+
 ---
 
 ## Architecture

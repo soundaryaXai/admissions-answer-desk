@@ -1,0 +1,606 @@
+{
+  "timestamp_utc": "2026-12-28T18:54:39.719397+00:00",
+  "run_type": "unseen_holdout_10_single_run",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_mode": "hybrid_rerank",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "top_k": 5,
+  "median_latency_ms": 6109,
+  "max_latency_ms": 17443,
+  "api_errors": 0,
+  "results": [
+    {
+      "id": "U01",
+      "question": "My daughter is aiming for medical entrance after one failed attempt. What will the course cost for a year?",
+      "answerable": true,
+      "expected_answer": "NEET Repeaters (10 months): tuition INR 1,15,000 + study material INR 9,000 + registration INR 5,000 = INR 1,29,000 before any discount.",
+      "expected_sources": "fee_brochure.pdf, page 1",
+      "retrieved_passages": [
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c2",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -10.0581
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -10.1942
+        },
+        {
+          "chunk_id": "faq_txt_faq_c2",
+          "source_file": "faq.txt",
+          "page": null,
+          "score": -10.2424
+        },
+        {
+          "chunk_id": "refund_policy_pdf_p1_c0",
+          "source_file": "refund_policy.pdf",
+          "page": 1,
+          "score": -10.4507
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -10.5152
+        }
+      ],
+      "status": "answered",
+      "answer": "For a student aiming for medical entrance after a repeat attempt, the NEET Repeaters (10-Mo) course has an annual tuition of INR 1,15,000 [1], a study material fee of INR 9,000 [1], and a one-time registration fee of INR 5,000 [1].",
+      "citations": [
+        {
+          "index": 1,
+          "chunk_id": "fee_brochure_pdf_p1_c1",
+          "label": "Fee brochure, page 1",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "passage": "| Course Name | Annual Tuition | Study Material | Registration |\n| --- | --- | --- | --- |\n| JEE Pinnacle (2-Year) | INR 1,45,000 | INR 12,000 | INR 5,000 |\n| JEE Sprint (1-Year) | INR 1,42,000 | INR 10,000 | INR 5,000 |\n| JEE Dropper Ranker | INR 1,18,000 | INR 10,000 | INR 5,000 |\n| NEET Sankalp (2-Year) | INR 1,35,000 | INR 11,000 | INR 5,000 |\n| NEET Repeaters (10-Mo) | INR 1,15,000 | INR 9,000 | INR 5,000 |\n| Foundation Class 9 | INR 54,000 | INR 6,000 | INR 3,000 |\n| Foundation Class 10 | INR 58,000 | INR 6,000 | INR 3,000 |",
+          "quote": "NEET Repeaters (10-Mo) | INR 1,15,000 | INR 9,000 | INR 5,000"
+        }
+      ],
+      "refusal_reason": null,
+      "error_message": null,
+      "latency_ms": 17443
+    },
+    {
+      "id": "U02",
+      "question": "If I pay in instalments, how much do I need at the time of joining?",
+      "answerable": true,
+      "expected_answer": "50% of annual tuition plus the full registration and study material fees. The amount depends on the course.",
+      "expected_sources": "fee_brochure.pdf, page 2",
+      "retrieved_passages": [
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": 0.4179
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": -1.439
+        },
+        {
+          "chunk_id": "faq_txt_faq_c2",
+          "source_file": "faq.txt",
+          "page": null,
+          "score": -8.7899
+        },
+        {
+          "chunk_id": "refund_policy_pdf_p1_c0",
+          "source_file": "refund_policy.pdf",
+          "page": 1,
+          "score": -9.7552
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -9.911
+        }
+      ],
+      "status": "answered",
+      "answer": "Under the Three-Instalment Plan, Instalment 1 requires 50% of the annual tuition plus full registration and study material fees due at admission [1].",
+      "citations": [
+        {
+          "index": 1,
+          "chunk_id": "fee_brochure_pdf_p2_c0",
+          "label": "Fee brochure, page 2",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "passage": "Instalment Plans and Payment Rules\nPlan A - Lump-Sum Payment: Students who pay the full annual tuition, study material, and registration fee in a\nsingle payment at least 15 days before the batch start date receive a 5% discount on the annual tuition fee. The\n5% lump-sum discount does not apply to study material or registration charges. Plan B - Three-Instalment Plan: Annual fees may be split into three instalments. Instalment 1 is 50% of the\nannual tuition plus full registration and study material fees, due at admission. Instalment 2 is 25% of the annual\ntuition, due 60 calendar days after the batch start date.",
+          "quote": "Instalment 1 is 50% of the annual tuition plus full registration and study material fees, due at admission."
+        }
+      ],
+      "refusal_reason": null,
+      "error_message": null,
+      "latency_ms": 7852
+    },
+    {
+      "id": "U03",
+      "question": "I have school until the afternoon. Which batch could I attend?",
+      "answerable": true,
+      "expected_answer": "Weekday Evening (Tue, Thu, Sat, 4:00-7:30 PM) or Weekend Intensive (Sat, Sun, 9:00 AM-2:30 PM, if free on Saturdays). Class 9 and 10: Foundation Evening (Mon, Wed, Fri, 5:00-7:00 PM). It depends on the student's course and school hours.",
+      "expected_sources": "course_and_batch_list.pdf, page 2",
+      "retrieved_passages": [
+        {
+          "chunk_id": "course_and_batch_list_pdf_p2_c1",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 2,
+          "score": -4.954
+        },
+        {
+          "chunk_id": "course_and_batch_list_pdf_p1_c0",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 1,
+          "score": -7.2831
+        },
+        {
+          "chunk_id": "faq_txt_faq_c0",
+          "source_file": "faq.txt",
+          "page": null,
+          "score": -8.6648
+        },
+        {
+          "chunk_id": "course_and_batch_list_pdf_p1_c2",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 1,
+          "score": -8.816
+        },
+        {
+          "chunk_id": "course_and_batch_list_pdf_p2_c0",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 2,
+          "score": -9.1499
+        }
+      ],
+      "status": "answered",
+      "answer": "For students with school until the afternoon, available batch options include the Weekday Evening batch running on Tuesday, Thursday, and Saturday from 4:00 PM to 7:30 PM [1], the Weekend Intensive batch on Saturday and Sunday from 9:00 AM to 2:30 PM [2], and the Foundation Evening batch running on Monday, Wednesday, and Friday from 5:00 PM to 7:00 PM for Foundation Class 9 and Class 10 [3].",
+      "citations": [
+        {
+          "index": 1,
+          "chunk_id": "course_and_batch_list_pdf_p2_c0",
+          "label": "Course and batch list, page 2",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 2,
+          "passage": "Batch Timings and Transfer Policy\n\n| Batch Option | Days | Timings | Eligible Courses |\n| --- | --- | --- | --- |\n| Weekday Evening | Tue, Thu, Sat | 4:00 PM - 7:30 PM |  |\n| Weekend Intensive | Sat and Sun | 9:00 AM - 2:30 PM |  |\n| Morning Full-Time | Mon to Fri | 8:30 AM - 1:30 PM | JEE Dropper Ranker, NEET Repeaters |\n| Foundation Evening | Mon, Wed, Fri | 5:00 PM - 7:00 PM | Foundation Class 9, Class 10 |",
+          "quote": "Weekday Evening | Tue, Thu, Sat | 4:00 PM - 7:30 PM"
+        },
+        {
+          "index": 2,
+          "chunk_id": "course_and_batch_list_pdf_p2_c0",
+          "label": "Course and batch list, page 2",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 2,
+          "passage": "Batch Timings and Transfer Policy\n\n| Batch Option | Days | Timings | Eligible Courses |\n| --- | --- | --- | --- |\n| Weekday Evening | Tue, Thu, Sat | 4:00 PM - 7:30 PM |  |\n| Weekend Intensive | Sat and Sun | 9:00 AM - 2:30 PM |  |\n| Morning Full-Time | Mon to Fri | 8:30 AM - 1:30 PM | JEE Dropper Ranker, NEET Repeaters |\n| Foundation Evening | Mon, Wed, Fri | 5:00 PM - 7:00 PM | Foundation Class 9, Class 10 |",
+          "quote": "Weekend Intensive | Sat and Sun | 9:00 AM - 2:30 PM"
+        },
+        {
+          "index": 3,
+          "chunk_id": "course_and_batch_list_pdf_p2_c0",
+          "label": "Course and batch list, page 2",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 2,
+          "passage": "Batch Timings and Transfer Policy\n\n| Batch Option | Days | Timings | Eligible Courses |\n| --- | --- | --- | --- |\n| Weekday Evening | Tue, Thu, Sat | 4:00 PM - 7:30 PM |  |\n| Weekend Intensive | Sat and Sun | 9:00 AM - 2:30 PM |  |\n| Morning Full-Time | Mon to Fri | 8:30 AM - 1:30 PM | JEE Dropper Ranker, NEET Repeaters |\n| Foundation Evening | Mon, Wed, Fri | 5:00 PM - 7:00 PM | Foundation Class 9, Class 10 |",
+          "quote": "Foundation Evening | Mon, Wed, Fri | 5:00 PM - 7:00 PM | Foundation Class 9, Class 10"
+        }
+      ],
+      "refusal_reason": null,
+      "error_message": null,
+      "latency_ms": 6500
+    },
+    {
+      "id": "U04",
+      "question": "What score in the scholarship test gets the biggest discount?",
+      "answerable": true,
+      "expected_answer": "It is based on rank, not a fixed score. The top 5% of MST takers get a 60% tuition waiver.",
+      "expected_sources": "fee_brochure.pdf, page 3",
+      "retrieved_passages": [
+        {
+          "chunk_id": "fee_brochure_pdf_p3_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 3,
+          "score": 0.8459
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p3_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 3,
+          "score": -0.2564
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": -7.3305
+        },
+        {
+          "chunk_id": "faq_txt_faq_c2",
+          "source_file": "faq.txt",
+          "page": null,
+          "score": -7.9651
+        },
+        {
+          "chunk_id": "admission_rules_pdf_p2_c0",
+          "source_file": "admission_rules.pdf",
+          "page": 2,
+          "score": -9.1654
+        }
+      ],
+      "status": "answered",
+      "answer": "Students who score in the top 5% of test takers on the Merit Scholarship Test receive the biggest discount, which is a 60% tuition waiver [1].",
+      "citations": [
+        {
+          "index": 1,
+          "chunk_id": "fee_brochure_pdf_p3_c0",
+          "label": "Fee brochure, page 3",
+          "source_file": "fee_brochure.pdf",
+          "page": 3,
+          "passage": "Scholarships (MST) and Sibling Discount\n\nThe Merit Scholarship Test (MST) is conducted on the second Sunday of February and the second Sunday of\nApril each year. Scholarship waivers apply strictly to the annual tuition fee and do not cover study material or\nregistration fees.\n\n| MST Performance Slab | Tuition Fee Waiver | Applicable Courses |\n| --- | --- | --- |\n| Top 5% of test takers | 60% tuition waiver | All JEE, NEET, Foundation |\n| Top 6% to 15% | 40% tuition waiver | All JEE, NEET, Foundation |\n| Top 16% to 30% | 20% tuition waiver | All JEE, NEET, Foundation |",
+          "quote": "Top 5% of test takers | 60% tuition waiver | All JEE, NEET, Foundation"
+        }
+      ],
+      "refusal_reason": null,
+      "error_message": null,
+      "latency_ms": 5613
+    },
+    {
+      "id": "U05",
+      "question": "Which papers should I bring on admission day?",
+      "answerable": true,
+      "expected_answer": "Two passport-size photos; copy of latest marksheet or board result; copy of government photo ID (Aadhaar or passport) of student or parent; school ID or bonafide letter for Class 9-12 students; MST scorecard only if claiming a scholarship.",
+      "expected_sources": "admission_rules.pdf, page 2",
+      "retrieved_passages": [
+        {
+          "chunk_id": "admission_rules_pdf_p2_c0",
+          "source_file": "admission_rules.pdf",
+          "page": 2,
+          "score": -2.687
+        },
+        {
+          "chunk_id": "faq_txt_faq_c0",
+          "source_file": "faq.txt",
+          "page": null,
+          "score": -6.8429
+        },
+        {
+          "chunk_id": "admission_rules_pdf_p1_c0",
+          "source_file": "admission_rules.pdf",
+          "page": 1,
+          "score": -7.165
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -7.2576
+        },
+        {
+          "chunk_id": "admission_rules_pdf_p1_c1",
+          "source_file": "admission_rules.pdf",
+          "page": 1,
+          "score": -7.3913
+        }
+      ],
+      "status": "answered",
+      "answer": "At the time of admission, you must bring two recent passport-size photographs of the student [1], a photocopy of the most recent school marksheet or board result [2], a copy of a government-issued photo ID (Aadhaar or passport) of the student or parent [3], a current school ID card or bonafide letter for Class 9 to 12 students [4], and an official MST scorecard only if you are claiming a merit scholarship [5].",
+      "citations": [
+        {
+          "index": 1,
+          "chunk_id": "admission_rules_pdf_p2_c0",
+          "label": "Admission rules, page 2",
+          "source_file": "admission_rules.pdf",
+          "page": 2,
+          "passage": "Required Documents and Attendance Rules\nDocuments Required at the Time of Admission:\n1. Two recent passport-size photographs of the student. 2. Photocopy of the most recent school marksheet or board result. 3. Copy of a government-issued photo ID (Aadhaar or passport) of the student or parent. 4. Current school ID card or bonafide letter (for Class 9 to 12 students). 5. Official MST scorecard (only if claiming a merit scholarship). Attendance and Scholarship Renewal Policy: Students must maintain at least 80% classroom attendance each\nquarter to remain eligible for one-on-one faculty mentoring and to renew their MST scholarship in Year 2 of a\n2-Year programme.",
+          "quote": "1. Two recent passport-size photographs of the student."
+        },
+        {
+          "index": 2,
+          "chunk_id": "admission_rules_pdf_p2_c0",
+          "label": "Admission rules, page 2",
+          "source_file": "admission_rules.pdf",
+          "page": 2,
+          "passage": "Required Documents and Attendance Rules\nDocuments Required at the Time of Admission:\n1. Two recent passport-size photographs of the student. 2. Photocopy of the most recent school marksheet or board result. 3. Copy of a government-issued photo ID (Aadhaar or passport) of the student or parent. 4. Current school ID card or bonafide letter (for Class 9 to 12 students). 5. Official MST scorecard (only if claiming a merit scholarship). Attendance and Scholarship Renewal Policy: Students must maintain at least 80% classroom attendance each\nquarter to remain eligible for one-on-one faculty mentoring and to renew their MST scholarship in Year 2 of a\n2-Year programme.",
+          "quote": "2. Photocopy of the most recent school marksheet or board result."
+        },
+        {
+          "index": 3,
+          "chunk_id": "admission_rules_pdf_p2_c0",
+          "label": "Admission rules, page 2",
+          "source_file": "admission_rules.pdf",
+          "page": 2,
+          "passage": "Required Documents and Attendance Rules\nDocuments Required at the Time of Admission:\n1. Two recent passport-size photographs of the student. 2. Photocopy of the most recent school marksheet or board result. 3. Copy of a government-issued photo ID (Aadhaar or passport) of the student or parent. 4. Current school ID card or bonafide letter (for Class 9 to 12 students). 5. Official MST scorecard (only if claiming a merit scholarship). Attendance and Scholarship Renewal Policy: Students must maintain at least 80% classroom attendance each\nquarter to remain eligible for one-on-one faculty mentoring and to renew their MST scholarship in Year 2 of a\n2-Year programme.",
+          "quote": "3. Copy of a government-issued photo ID (Aadhaar or passport) of the student or parent."
+        },
+        {
+          "index": 4,
+          "chunk_id": "admission_rules_pdf_p2_c0",
+          "label": "Admission rules, page 2",
+          "source_file": "admission_rules.pdf",
+          "page": 2,
+          "passage": "Required Documents and Attendance Rules\nDocuments Required at the Time of Admission:\n1. Two recent passport-size photographs of the student. 2. Photocopy of the most recent school marksheet or board result. 3. Copy of a government-issued photo ID (Aadhaar or passport) of the student or parent. 4. Current school ID card or bonafide letter (for Class 9 to 12 students). 5. Official MST scorecard (only if claiming a merit scholarship). Attendance and Scholarship Renewal Policy: Students must maintain at least 80% classroom attendance each\nquarter to remain eligible for one-on-one faculty mentoring and to renew their MST scholarship in Year 2 of a\n2-Year programme.",
+          "quote": "4. Current school ID card or bonafide letter (for Class 9 to 12 students)."
+        },
+        {
+          "index": 5,
+          "chunk_id": "admission_rules_pdf_p2_c0",
+          "label": "Admission rules, page 2",
+          "source_file": "admission_rules.pdf",
+          "page": 2,
+          "passage": "Required Documents and Attendance Rules\nDocuments Required at the Time of Admission:\n1. Two recent passport-size photographs of the student. 2. Photocopy of the most recent school marksheet or board result. 3. Copy of a government-issued photo ID (Aadhaar or passport) of the student or parent. 4. Current school ID card or bonafide letter (for Class 9 to 12 students). 5. Official MST scorecard (only if claiming a merit scholarship). Attendance and Scholarship Renewal Policy: Students must maintain at least 80% classroom attendance each\nquarter to remain eligible for one-on-one faculty mentoring and to renew their MST scholarship in Year 2 of a\n2-Year programme.",
+          "quote": "5. Official MST scorecard (only if claiming a merit scholarship)."
+        }
+      ],
+      "refusal_reason": null,
+      "error_message": null,
+      "latency_ms": 7595
+    },
+    {
+      "id": "U06",
+      "question": "If I leave after two months, will I get any money back?",
+      "answerable": true,
+      "expected_answer": "Counting from batch start, no tuition refund after Day 30, and registration and study material are not refunded. Exception: an approved medical withdrawal with a hospital certificate may get a pro-rata tuition refund only up to Day 60.",
+      "expected_sources": "refund_policy.pdf, pages 1 and 2",
+      "retrieved_passages": [
+        {
+          "chunk_id": "refund_policy_pdf_p2_c1",
+          "source_file": "refund_policy.pdf",
+          "page": 2,
+          "score": -9.4526
+        },
+        {
+          "chunk_id": "refund_policy_pdf_p1_c0",
+          "source_file": "refund_policy.pdf",
+          "page": 1,
+          "score": -9.721
+        },
+        {
+          "chunk_id": "refund_policy_pdf_p1_c1",
+          "source_file": "refund_policy.pdf",
+          "page": 1,
+          "score": -9.9161
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": -10.4393
+        },
+        {
+          "chunk_id": "refund_policy_pdf_p2_c0",
+          "source_file": "refund_policy.pdf",
+          "page": 2,
+          "score": -10.9663
+        }
+      ],
+      "status": "answered",
+      "answer": "For withdrawals occurring after Day 30 of the batch start date, the tuition refund is 0% [1]. However, in cases of serious illness or hospitalization preventing attendance, a pro-rata tuition refund may be granted up to Day 60 after the batch start date under the Medical Withdrawal Exception, provided an approved certificate from a registered hospital is submitted [2].",
+      "citations": [
+        {
+          "index": 1,
+          "chunk_id": "refund_policy_pdf_p1_c0",
+          "label": "Refund policy, page 1",
+          "source_file": "refund_policy.pdf",
+          "page": 1,
+          "passage": "Admissions Desk - Refund Policy (2026-27)\n\nTuition refunds are calculated strictly from the official batch start date (15 April 2026), not from the date the\nstudent first attends class. The one-time registration fee (INR 5,000 for JEE/NEET, INR 3,000 for Foundation) is\nnon-refundable in all circumstances.\n\n| Withdrawal Timing | Tuition Refund % | Study Material Refund |\n| --- | --- | --- |\n| Before batch start date | 100% of tuition paid | 100% if unopened kit returned |\n| Day 1 to Day 15 after start | 80% of tuition paid | 100% if unopened kit returned |\n| Day 16 to Day 30 after start | 50% of tuition paid | Non-refundable after Day 15 |\n| After Day 30 | 0% (No refund) | Non-refundable |",
+          "quote": "After Day 30 | 0% (No refund) | Non-refundable"
+        },
+        {
+          "index": 2,
+          "chunk_id": "refund_policy_pdf_p2_c1",
+          "label": "Refund policy, page 2",
+          "source_file": "refund_policy.pdf",
+          "page": 2,
+          "passage": "Cash refunds are never issued. Medical Withdrawal Exception: In cases of serious illness or hospitalization preventing attendance, a pro-rata\ntuition refund may be granted up to Day 60 after the batch start date, provided a certificate from a registered\nhospital is submitted and approved by the Academic Director.",
+          "quote": "Medical Withdrawal Exception: In cases of serious illness or hospitalization preventing attendance, a pro-rata\ntuition refund may be granted up to Day 60 after the batch start date, provided a certificate from a registered\nhospital is submitted and approved by the Academic Director."
+        }
+      ],
+      "refusal_reason": null,
+      "error_message": null,
+      "latency_ms": 3536
+    },
+    {
+      "id": "U07",
+      "question": "Is there a late fee if my second payment is delayed?",
+      "answerable": true,
+      "expected_answer": "Yes. After a 7-day grace period, INR 500 per week.",
+      "expected_sources": "fee_brochure.pdf, page 2",
+      "retrieved_passages": [
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": -1.6464
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": -9.2514
+        },
+        {
+          "chunk_id": "admission_rules_pdf_p1_c1",
+          "source_file": "admission_rules.pdf",
+          "page": 1,
+          "score": -9.5131
+        },
+        {
+          "chunk_id": "refund_policy_pdf_p1_c0",
+          "source_file": "refund_policy.pdf",
+          "page": 1,
+          "score": -10.5007
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c2",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -10.6452
+        }
+      ],
+      "status": "answered",
+      "answer": "A 7-day grace period applies after each instalment due date [1]. After the grace period, a late fee of INR 500 per week is charged [2].",
+      "citations": [
+        {
+          "index": 1,
+          "chunk_id": "fee_brochure_pdf_p2_c1",
+          "label": "Fee brochure, page 2",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "passage": "Instalment 2 is 25% of the annual\ntuition, due 60 calendar days after the batch start date. Instalment 3 is the remaining 25% of the annual tuition,\ndue 120 calendar days after the batch start date. Late Payment Policy: A 7-day grace period applies after each instalment due date. After the grace period, a late\nfee of INR 500 per week is charged. Accepted payment methods are UPI, NEFT/IMPS bank transfer,\ndebit/credit card, and local cheque. Cash payments above INR 10,000 are not accepted as per institute policy.",
+          "quote": "A 7-day grace period applies after each instalment due date."
+        },
+        {
+          "index": 2,
+          "chunk_id": "fee_brochure_pdf_p2_c1",
+          "label": "Fee brochure, page 2",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "passage": "Instalment 2 is 25% of the annual\ntuition, due 60 calendar days after the batch start date. Instalment 3 is the remaining 25% of the annual tuition,\ndue 120 calendar days after the batch start date. Late Payment Policy: A 7-day grace period applies after each instalment due date. After the grace period, a late\nfee of INR 500 per week is charged. Accepted payment methods are UPI, NEFT/IMPS bank transfer,\ndebit/credit card, and local cheque. Cash payments above INR 10,000 are not accepted as per institute policy.",
+          "quote": "After the grace period, a late fee of INR 500 per week is charged."
+        }
+      ],
+      "refusal_reason": null,
+      "error_message": null,
+      "latency_ms": 2069
+    },
+    {
+      "id": "U08",
+      "question": "Who teaches Physics for the JEE batch, and how experienced are they?",
+      "answerable": false,
+      "expected_answer": "Not in documents. Refuse.",
+      "expected_sources": "",
+      "retrieved_passages": [
+        {
+          "chunk_id": "course_and_batch_list_pdf_p1_c0",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 1,
+          "score": -0.4476
+        },
+        {
+          "chunk_id": "faq_txt_faq_c2",
+          "source_file": "faq.txt",
+          "page": null,
+          "score": -6.0915
+        },
+        {
+          "chunk_id": "admission_rules_pdf_p1_c0",
+          "source_file": "admission_rules.pdf",
+          "page": 1,
+          "score": -6.5819
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c2",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -6.6741
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -6.9683
+        }
+      ],
+      "status": "refused",
+      "answer": "I couldn't find that in our documents. The front desk can help.",
+      "citations": [],
+      "refusal_reason": "model_refused",
+      "error_message": null,
+      "latency_ms": 8148
+    },
+    {
+      "id": "U09",
+      "question": "What percentage of last year's students cracked NEET?",
+      "answerable": false,
+      "expected_answer": "Not in documents. Refuse.",
+      "expected_sources": "",
+      "retrieved_passages": [
+        {
+          "chunk_id": "admission_rules_pdf_p1_c0",
+          "source_file": "admission_rules.pdf",
+          "page": 1,
+          "score": 0.5959
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p3_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 3,
+          "score": -1.3908
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c2",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -6.9483
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -7.1113
+        },
+        {
+          "chunk_id": "course_and_batch_list_pdf_p1_c0",
+          "source_file": "course_and_batch_list.pdf",
+          "page": 1,
+          "score": -7.1495
+        }
+      ],
+      "status": "refused",
+      "answer": "I couldn't find that in our documents. The front desk can help.",
+      "citations": [],
+      "refusal_reason": "model_refused",
+      "error_message": null,
+      "latency_ms": 5718
+    },
+    {
+      "id": "U10",
+      "question": "Can I pay the fees using cryptocurrency?",
+      "answerable": true,
+      "expected_answer": "It is not an accepted method. The listed methods are UPI, NEFT/IMPS, debit/credit card and local cheque; cash has limits.",
+      "expected_sources": "fee_brochure.pdf, page 2",
+      "retrieved_passages": [
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": -10.522
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p2_c1",
+          "source_file": "fee_brochure.pdf",
+          "page": 2,
+          "score": -10.8109
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c2",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -10.9093
+        },
+        {
+          "chunk_id": "fee_brochure_pdf_p1_c0",
+          "source_file": "fee_brochure.pdf",
+          "page": 1,
+          "score": -11.0325
+        },
+        {
+          "chunk_id": "refund_policy_pdf_p1_c0",
+          "source_file": "refund_policy.pdf",
+          "page": 1,
+          "score": -11.0727
+        }
+      ],
+      "status": "refused",
+      "answer": "I couldn't find that in our documents. The front desk can help.",
+      "citations": [],
+      "refusal_reason": "model_refused",
+      "error_message": null,
+      "latency_ms": 4628
+    }
+  ]
+}
