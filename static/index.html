@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidyaPath Academy — Admissions Desk</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-row">
+        <p class="institute-eyebrow" id="institute-name">VidyaPath Academy · Admissions Desk</p>
+        <p class="demo-tag">Public demo · Fictional documents</p>
+      </div>
+      <h1 class="page-title">Ask us about admissions</h1>
+      <p class="page-subtitle">
+        Questions about fees, courses, batch timings, eligibility, or refunds are answered directly from our brochures with exact page citations.
+      </p>
+    </header>
+
+    <main class="main-column">
+      <section class="ask-section" aria-label="Ask a question">
+        <form id="ask-form" class="ask-form" novalidate>
+          <label for="question-input" class="sr-only">Your admissions question</label>
+          <div class="input-row">
+            <textarea
+              id="question-input"
+              name="question"
+              rows="2"
+              maxlength="500"
+              placeholder="For example: What is the annual tuition fee for JEE Pinnacle?"
+              required
+            ></textarea>
+            <button type="submit" id="ask-button" class="primary-button">Ask</button>
+          </div>
+          <div class="form-meta-row">
+            <p class="honesty-line">
+              This is an automated assistant. Answers are drawn only from the loaded admissions documents.
+            </p>
+            <span class="char-count" id="char-count" aria-live="polite">0 / 500</span>
+          </div>
+        </form>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+      </section>
+
+      <section class="samples-section" id="samples-section" aria-label="Sample questions">
+        <h2 class="section-label">Common questions to try</h2>
+        <div id="sample-questions" class="sample-list"></div>
+      </section>
+
+      <section class="loading-section" id="loading-state" aria-live="polite" hidden>
+        <p class="loading-text">Looking through the brochure…</p>
+      </section>
+
+      <section class="answers-section" id="answers-section" aria-label="Answers">
+        <div id="empty-state" class="empty-state">
+          <p>Select a question above or type your own to look up the relevant brochure passage.</p>
+        </div>
+        <div id="answers-list" class="answers-list"></div>
+      </section>
+
+      <section class="docs-section" aria-label="Loaded documents and session upload">
+        <details class="docs-details" id="docs-details">
+          <summary class="docs-summary">
+            <span>Documents searched (<span id="doc-count">0</span>) &amp; session upload</span>
+          </summary>
+          <div class="docs-body">
+            <div class="doc-group">
+              <h3 class="doc-group-title">Preloaded demo brochures</h3>
+              <ul id="shared-docs-list" class="doc-list"></ul>
+            </div>
+
+            <div class="doc-group">
+              <h3 class="doc-group-title">Added in your session</h3>
+              <ul id="session-docs-list" class="doc-list">
+                <li class="muted-item">No session files uploaded yet.</li>
+              </ul>
+            </div>
+
+            <form id="upload-form" class="upload-form">
+              <label for="file-input" class="upload-label">
+                Upload a text-based PDF or FAQ text file (.pdf, .txt)
+              </label>
+              <div class="upload-row">
+                <input type="file" id="file-input" name="file" accept=".pdf,.txt" required />
+                <button type="submit" id="upload-button" class="secondary-button">Upload to session</button>
+              </div>
+              <p class="upload-note">
+                Max <span id="max-upload-mb">5</span> MB. Scanned or image-only PDFs are not supported. Uploads stay in this browser session only and are not added to the shared demo.
+              </p>
+              <p id="upload-status" class="upload-status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-contact" id="footer-contact">
+        Front desk: +91 80-0000-1234 (Demo Front Desk) · Mon-Sat, 9:00 AM - 6:00 PM IST
+      </p>
+      <p class="footer-note">
+        Fictional institute data created for portfolio demonstration.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Source inspection panel (right side panel on desktop, bottom sheet on mobile) -->
+  <div id="panel-backdrop" class="panel-backdrop" hidden></div>
+  <aside
+    id="source-panel"
+    class="source-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="panel-title"
+    hidden
+  >
+    <div class="panel-header">
+      <div>
+        <p class="panel-eyebrow" id="panel-file"></p>
+        <h2 class="panel-title" id="panel-title">Source passage</h2>
+      </div>
+      <button type="button" id="close-panel-btn" class="close-button" aria-label="Close source panel">
+        Close
+      </button>
+    </div>
+    <div class="panel-body">
+      <p class="panel-caption">Highlighted text shows the supporting excerpt cited in the answer.</p>
+      <div id="panel-passage" class="panel-passage"></div>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
