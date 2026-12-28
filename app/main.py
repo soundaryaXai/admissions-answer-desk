@@ -1,4 +1,6 @@
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+import json
 from pathlib import Path
 from uuid import uuid4
 
@@ -14,6 +16,8 @@ from app.ingest import ingest_demo_documents
 from app.models import (
     AskRequest,
     AskResponse,
+    FeedbackRequest,
+    FeedbackResponse,
     RetrieveRequest,
     RetrieveResponse,
     UploadResponse,
@@ -27,12 +31,51 @@ STATIC_DIR = settings.base_dir / "static"
 
 SAMPLE_QUESTIONS = [
     "What is the annual tuition fee for JEE Pinnacle?",
-    "How does the three-instalment fee plan work?",
-    "What are the timings for the Weekday Evening batch?",
-    "How much tuition fee is refunded if a student withdraws within 15 days?",
+    "How is the three-instalment fee plan split and when are instalments due?",
+    "What are the days and timings for the Weekday Evening batch?",
+    "How much tuition fee is refunded if a student withdraws 10 days after the batch starts?",
     "Does VidyaPath Academy have hostel or bus facilities?",
     "Do you offer coaching for CUET or SAT exams?",
 ]
+
+# Strictly tested, answerable questions from data/eval/test_questions.csv (Q01-Q35)
+TESTED_FOLLOWUP_QUESTIONS: dict[str, list[str]] = {
+    "fees": [
+        "What is the annual tuition fee for JEE Pinnacle?",
+        "How much is the annual tuition for the 1-year JEE Sprint course?",
+        "How much discount do we get if we pay the full year fee upfront?",
+        "How is the three-instalment fee plan split and when are instalments due?",
+        "What tuition waiver does a student in the top 5% of the VMST receive?",
+        "Can we combine the sibling discount with a VMST scholarship?",
+    ],
+    "batches": [
+        "What is the maximum number of students allowed in one classroom batch?",
+        "How long is the NEET Repeaters programme?",
+        "What are the days and timings for the Weekday Evening batch?",
+        "Which courses can join the Morning Full-Time batch and what are its hours?",
+        "Can my daughter shift from the weekday batch to the weekend batch later in the year?",
+    ],
+    "admissions": [
+        "What Class 10 percentage is needed for JEE Pinnacle without taking the scholarship test?",
+        "When do classes start for the 2026-27 academic session?",
+        "What is the last date for late admission and is there an extra fee?",
+        "What documents must be brought at the time of admission?",
+        "What attendance percentage is required to renew a VMST scholarship in Year 2?",
+    ],
+    "refunds": [
+        "How much tuition fee is refunded if a student withdraws 10 days after the batch starts?",
+        "Is the registration fee refundable if we withdraw before classes start?",
+        "Can we get a refund on study material if we withdraw on Day 20?",
+        "How long does it take to receive an approved refund and how is it paid?",
+        "Is there any refund exception for serious hospitalization after Day 30?",
+    ],
+    "general": [
+        "Can a student try a few classes for free before enrolling?",
+        "Does VidyaPath Academy have hostel or bus facilities?",
+        "What are the doubt counter timings?",
+        "Can a student switch from JEE Pinnacle to NEET Sankalp after joining?",
+    ],
+}
 
 
 def _client_ip(request: Request) -> str:
@@ -48,6 +91,7 @@ def create_app(
     preload_demo: bool = False,
     rate_limit_per_minute: int | None = None,
     retrieval_mode: RetrievalMode | None = None,
+    feedback_file: Path | None = None,
 ) -> FastAPI:
     store = vector_store or VectorStore()
     retriever = HybridRetriever(vector_store=store, mode=retrieval_mode)
@@ -59,6 +103,9 @@ def create_app(
             else rate_limit_per_minute
         ),
         window_seconds=60,
+    )
+    resolved_feedback_file = feedback_file or (
+        settings.data_dir / "feedback" / "reported_answers.jsonl"
     )
 
     @asynccontextmanager
@@ -78,6 +125,7 @@ def create_app(
     app.state.retriever = retriever
     app.state.rag = RAGPipeline(vector_store=store, generator=gen, retriever=retriever)
     app.state.rate_limiter = limiter
+    app.state.feedback_file = resolved_feedback_file
 
     def _enforce_rate_limit(request: Request) -> None:
         allowed, retry_after = app.state.rate_limiter.allow(_client_ip(request))
@@ -106,6 +154,7 @@ def create_app(
                 "max_upload_mb": settings.max_upload_mb,
             },
             "sample_questions": SAMPLE_QUESTIONS,
+            "followup_questions": TESTED_FOLLOWUP_QUESTIONS,
         }
 
     @app.get("/api/documents")
@@ -203,6 +252,28 @@ def create_app(
             )
         except RuntimeError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    @app.post("/api/feedback", response_model=FeedbackResponse)
+    def report_wrong_answer(request: Request, payload: FeedbackRequest) -> FeedbackResponse:
+        """Save an anonymous wrong-answer report with zero personal details."""
+        _enforce_rate_limit(request)
+
+        record = {
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "question": payload.question.strip(),
+            "answer": payload.answer.strip(),
+            "answered": payload.answered,
+            "citation_labels": [lbl.strip() for lbl in payload.citation_labels if lbl.strip()],
+        }
+        fb_path: Path = app.state.feedback_file
+        fb_path.parent.mkdir(parents=True, exist_ok=True)
+        with fb_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+        return FeedbackResponse(
+            saved=True,
+            message="Reported. Saved without personal details.",
+        )
 
     if STATIC_DIR.exists():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

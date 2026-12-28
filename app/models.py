@@ -101,3 +101,17 @@ class AskResponse(BaseModel):
     contact: ContactInfo | None = None
     refusal_reason: str | None = None
     latency_ms: int = 0
+
+
+class FeedbackRequest(BaseModel):
+    """Anonymous wrong-answer report containing no personal details."""
+
+    question: str = Field(..., min_length=1, max_length=500)
+    answer: str = Field(..., min_length=1, max_length=4000)
+    answered: bool = True
+    citation_labels: list[str] = Field(default_factory=list, max_length=20)
+
+
+class FeedbackResponse(BaseModel):
+    saved: bool
+    message: str
