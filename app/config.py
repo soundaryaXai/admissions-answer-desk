@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
 
     # Retrieval & chunking
+    embedding_backend: str = "sentence_transformers"  # sentence_transformers | onnx
     embedding_model: str = "all-MiniLM-L6-v2"
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     retrieval_mode: str = "hybrid_rerank"  # vector | hybrid | hybrid_rerank

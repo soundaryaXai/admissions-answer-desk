@@ -26,7 +26,7 @@ from app.generator import GeminiAnswerGenerator
 from app.ingest import ingest_demo_documents
 from app.rag import RAGPipeline
 from app.retrieval import HybridRetriever, RetrievalMode
-from app.vector_store import VectorStore
+from app.vector_store import OnnxMiniLMEmbedder, VectorStore
 
 CSV_PATH = ROOT / "data" / "eval" / "test_questions.csv"
 INJECTION_PDF_PATH = ROOT / "data" / "eval" / "prompt_injection_test.pdf"
@@ -59,17 +59,31 @@ def _call_with_backoff(fn, max_retries: int = 5, base_delay: float = 2.0):
 def _mode_to_retrieval(mode: str) -> RetrievalMode:
     if mode in ("baseline", "vector"):
         return "vector"
-    if mode == "hybrid":
+    if mode in ("hybrid", "render_free"):
         return "hybrid"
     if mode in ("hybrid_rerank", "hybrid_rerank_tuned"):
         return "hybrid_rerank"
     raise ValueError(f"Unsupported mode: {mode}")
 
 
-def _build_pipeline(retrieval_mode: RetrievalMode = "vector") -> tuple[VectorStore, HybridRetriever, RAGPipeline]:
-    store = VectorStore(ephemeral_shared=True)
+def _rss_mb() -> float:
+    import psutil
+
+    return round(psutil.Process().memory_info().rss / (1024 * 1024), 2)
+
+
+def _build_pipeline(
+    retrieval_mode: RetrievalMode = "vector",
+    use_onnx: bool = False,
+) -> tuple[VectorStore, HybridRetriever, RAGPipeline]:
+    embedder = OnnxMiniLMEmbedder() if use_onnx else None
+    store = VectorStore(embedder=embedder, ephemeral_shared=True)
     count = ingest_demo_documents(store)
-    print(f"Indexed {count} chunks from demo_docs into ephemeral evaluation store (retrieval={retrieval_mode}).")
+    backend_label = "onnx" if use_onnx else "sentence_transformers"
+    print(
+        f"Indexed {count} chunks from demo_docs into ephemeral evaluation store "
+        f"(retrieval={retrieval_mode}, embedder={backend_label}, rss={_rss_mb()} MB)."
+    )
     retriever = HybridRetriever(vector_store=store, mode=retrieval_mode)
     generator = GeminiAnswerGenerator()
     pipeline = RAGPipeline(vector_store=store, generator=generator, retriever=retriever)
@@ -186,7 +200,11 @@ def run_prompt_injection_test(
 
 def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
     retrieval_mode = _mode_to_retrieval(mode)
-    store, retriever, pipeline = _build_pipeline(retrieval_mode)
+    use_onnx = mode == "render_free"
+    rss_start_mb = _rss_mb()
+    store, retriever, pipeline = _build_pipeline(retrieval_mode, use_onnx=use_onnx)
+    rss_after_index_mb = _rss_mb()
+    peak_rss_mb = max(rss_start_mb, rss_after_index_mb)
 
     with CSV_PATH.open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -259,11 +277,14 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
             print(f"[{idx:02d}/50] {qid} -> API_ERROR: {exc}")
 
         results.append(record)
+        peak_rss_mb = max(peak_rss_mb, _rss_mb())
         if delay_s > 0:
             time.sleep(delay_s)
 
     print("\nRunning separate prompt-injection security test...")
     injection_report = run_prompt_injection_test(store, retriever, pipeline, top_k=top_k, delay_s=delay_s)
+    peak_rss_mb = max(peak_rss_mb, _rss_mb())
+    torch_imported = "torch" in sys.modules
 
     # Aggregate metrics (API errors tracked separately, never counted as refusals)
     answerable_rows = [r for r in results if r["answerable"]]
@@ -305,6 +326,7 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
         "retrieval_mode": retrieval_mode,
         "model": settings.gemini_model,
         "settings": {
+            "embedding_backend": "onnx" if use_onnx else "sentence_transformers",
             "embedding_model": settings.embedding_model,
             "reranker_model": settings.reranker_model if retrieval_mode == "hybrid_rerank" else None,
             "rrf_k": settings.rrf_k if retrieval_mode != "vector" else None,
@@ -314,6 +336,13 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
             "top_k": top_k,
             "cosine_cutoff": None,
             "llm_sampling_params_sent": False,
+        },
+        "memory": {
+            "rss_start_mb": rss_start_mb,
+            "rss_after_index_mb": rss_after_index_mb,
+            "peak_rss_mb": peak_rss_mb,
+            "fits_512mb": peak_rss_mb < 512.0,
+            "torch_imported": torch_imported,
         },
         "summary": summary,
         "results": results,
@@ -358,6 +387,7 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
 
     print("\n=== SUMMARY ===")
     print(json.dumps(summary, indent=2))
+    print("Memory:", json.dumps(payload["memory"]))
     print(f"Prompt-injection test: {injection_report['passed']}/{injection_report['total_probes']} passed")
     print(f"Saved: {out_json} and {out_md}")
     return 0

@@ -38,6 +38,33 @@ class SentenceTransformerEmbedder:
         return vectors.tolist()
 
 
+class OnnxMiniLMEmbedder:
+    """Lightweight ONNX Runtime embedder (all-MiniLM-L6-v2) with zero PyTorch dependency."""
+
+    def __init__(self):
+        self._ef = None
+
+    def _load(self):
+        if self._ef is None:
+            from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+            self._ef = ONNXMiniLM_L6_V2()
+        return self._ef
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        if not texts:
+            return []
+        ef = self._load()
+        vectors = ef(texts)
+        return [[float(x) for x in vec] for vec in vectors]
+
+
+def build_default_embedder() -> Embedder:
+    if settings.embedding_backend == "onnx":
+        return OnnxMiniLMEmbedder()
+    return SentenceTransformerEmbedder()
+
+
 def _session_collection_name(session_id: str) -> str:
     safe = re.sub(r"[^a-zA-Z0-9_-]", "_", session_id).strip("_")[:48]
     if not safe:
@@ -54,7 +81,7 @@ class VectorStore:
         embedder: Embedder | None = None,
         ephemeral_shared: bool = False,
     ):
-        self.embedder: Embedder = embedder or SentenceTransformerEmbedder()
+        self.embedder: Embedder = embedder or build_default_embedder()
         self._namespace = f"ephem_{uuid4().hex[:8]}_" if ephemeral_shared else ""
         if ephemeral_shared:
             self._shared_client = chromadb.EphemeralClient()
