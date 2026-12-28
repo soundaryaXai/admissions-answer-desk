@@ -1,5 +1,5 @@
 import re
-import fitz  # PyMuPDF
+import pymupdf
 
 from app.models import ExtractedPage
 
@@ -47,7 +47,7 @@ def _format_table_as_markdown(rows: list[list[str | None]]) -> str:
     return "\n".join([header, separator, *body_lines])
 
 
-def _rect_overlaps_any(block_rect: fitz.Rect, table_rects: list[fitz.Rect]) -> bool:
+def _rect_overlaps_any(block_rect: pymupdf.Rect, table_rects: list[pymupdf.Rect]) -> bool:
     """Return True if a text block sits substantially inside any detected table bbox."""
     block_area = block_rect.get_area()
     if block_area <= 0:
@@ -59,10 +59,10 @@ def _rect_overlaps_any(block_rect: fitz.Rect, table_rects: list[fitz.Rect]) -> b
     return False
 
 
-def _extract_page_text_with_tables(page: fitz.Page) -> str:
+def _extract_page_text_with_tables(page: pymupdf.Page) -> str:
     """Extract page text in reading order, formatting detected tables as markdown."""
     table_items: list[tuple[float, float, str]] = []
-    table_rects: list[fitz.Rect] = []
+    table_rects: list[pymupdf.Rect] = []
 
     try:
         finder = page.find_tables()
@@ -74,7 +74,7 @@ def _extract_page_text_with_tables(page: fitz.Page) -> str:
         rows = tbl.extract()
         md_table = _format_table_as_markdown(rows)
         if md_table:
-            rect = fitz.Rect(tbl.bbox)
+            rect = pymupdf.Rect(tbl.bbox)
             table_rects.append(rect)
             table_items.append((rect.y0, rect.x0, md_table))
 
@@ -92,7 +92,7 @@ def _extract_page_text_with_tables(page: fitz.Page) -> str:
         cleaned = re.sub(r"\n{3,}", "\n\n", text.replace("\r\n", "\n")).strip()
         if not cleaned:
             continue
-        if _rect_overlaps_any(fitz.Rect(x0, y0, x1, y1), table_rects):
+        if _rect_overlaps_any(pymupdf.Rect(x0, y0, x1, y1), table_rects):
             continue
         items.append((y0, x0, cleaned))
 
@@ -118,7 +118,7 @@ def extract_pdf_bytes(
         raise DocumentExtractionError(f"PDF file '{source_file}' is empty.")
 
     try:
-        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     except Exception as exc:
         raise DocumentExtractionError(f"Could not read PDF '{source_file}': {exc}") from exc
 
