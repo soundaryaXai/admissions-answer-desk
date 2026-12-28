@@ -6,16 +6,30 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from app.chunker import chunk_pages
 from app.config import settings
 from app.extract import DocumentExtractionError, extract_faq_text, extract_pdf_bytes
-from app.models import RetrieveRequest, RetrieveResponse, UploadResponse
+from app.generator import AnswerGenerator, GeminiAnswerGenerator
+from app.models import (
+    AskRequest,
+    AskResponse,
+    RetrieveRequest,
+    RetrieveResponse,
+    UploadResponse,
+)
+from app.rag import RAGPipeline
 from app.vector_store import VectorStore
 
 
-def create_app(vector_store: VectorStore | None = None) -> FastAPI:
+def create_app(
+    vector_store: VectorStore | None = None,
+    generator: AnswerGenerator | None = None,
+) -> FastAPI:
     app = FastAPI(
         title=f"{settings.institute_name} Admissions Assistant",
-        version="0.1.0",
+        version="0.2.0",
     )
-    app.state.vector_store = vector_store or VectorStore()
+    store = vector_store or VectorStore()
+    gen = generator or GeminiAnswerGenerator()
+    app.state.vector_store = store
+    app.state.rag = RAGPipeline(vector_store=store, generator=gen)
 
     @app.get("/api/health")
     def health() -> dict[str, str]:
@@ -94,6 +108,27 @@ def create_app(vector_store: VectorStore | None = None) -> FastAPI:
             top_k=payload.top_k,
         )
         return RetrieveResponse(question=question, passages=passages)
+
+    @app.post("/api/ask", response_model=AskResponse)
+    def ask_question(payload: AskRequest) -> AskResponse:
+        question = payload.question.strip()
+        if not question:
+            raise HTTPException(status_code=400, detail="Question cannot be empty.")
+        if len(question) > settings.max_question_chars:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Question exceeds the {settings.max_question_chars}-character limit.",
+            )
+
+        rag: RAGPipeline = app.state.rag
+        try:
+            return rag.answer_question(
+                question=question,
+                session_id=payload.session_id,
+                top_k=payload.top_k,
+            )
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     return app
 
