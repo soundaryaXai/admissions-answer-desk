@@ -32,7 +32,7 @@ def test_chunk_never_merges_across_pdf_pages():
 
 def test_chunk_splits_on_sentence_boundaries_with_overlap():
     sentences = [
-        f"Sentence {i} explains a specific VidyaPath Academy admission policy rule."
+        f"Sentence {i} explains a specific institute admission policy rule."
         for i in range(1, 16)
     ]
     page = ExtractedPage(
@@ -60,13 +60,13 @@ def test_chunk_splits_on_sentence_boundaries_with_overlap():
 def test_chunk_keeps_faq_question_and_answer_together():
     faq_text = (
         "Q: Is there a scholarship test for Class 11 students?\n"
-        "A: Yes, the VidyaPath Merit Scholarship Test (VMST) is held every second Sunday "
+        "A: Yes, the Merit Scholarship Test (MST) is held every second Sunday "
         "and offers up to 60% tuition fee waiver based on rank.\n\n"
         "Q: Can fees be paid in instalments?\n"
         "A: Yes, annual fees can be split into three instalments: 50% at admission, "
         "25% after 60 days, and 25% after 120 days.\n\n"
         "Q: Do you provide hostel accommodation?\n"
-        "A: VidyaPath Academy is a day-scholar coaching institute and does not run an in-house hostel."
+        "A: The institute is a day-scholar coaching institute and does not run an in-house hostel."
     )
     page = ExtractedPage(
         source_file="faq.txt",

@@ -34,7 +34,7 @@ def test_upload_pdf_and_retrieve_with_session_isolation():
     client = _make_client()
     pdf_bytes = _make_pdf_bytes(
         [
-            "VidyaPath Academy JEE Pinnacle 2-Year annual fee is INR 1,45,000 for 2026-27.",
+            "The institute JEE Pinnacle 2-Year annual fee is INR 1,45,000 for 2026-27.",
             "Refund requests submitted within 15 days of batch start get 80% tuition refund.",
         ]
     )
@@ -75,7 +75,7 @@ def test_upload_pdf_and_retrieve_with_session_isolation():
 def test_upload_faq_text_has_null_page():
     client = _make_client()
     faq_bytes = (
-        "Q: Does VidyaPath Academy offer weekend batches?\n"
+        "Q: Does the institute offer weekend batches?\n"
         "A: Yes, Saturday and Sunday batches run from 9:00 AM to 2:00 PM."
     ).encode("utf-8")
 

@@ -23,7 +23,7 @@ def _make_pdf(page_texts: list[str]) -> bytes:
 def _make_pdf_with_table() -> bytes:
     doc = pymupdf.open()
     page = doc.new_page()
-    page.insert_text((50, 40), "VidyaPath Academy Fee Structure Overview for 2026-27.", fontsize=12)
+    page.insert_text((50, 40), "Admissions Desk Fee Structure Overview for 2026-27.", fontsize=12)
 
     # Draw a 3-row x 3-col bordered table
     x_coords = [50, 220, 360, 500]
@@ -50,7 +50,7 @@ def _make_pdf_with_table() -> bytes:
 def test_extract_multipage_pdf_keeps_pages_separate():
     pdf = _make_pdf(
         [
-            "Page one contains VidyaPath Academy JEE course eligibility details and schedules.",
+            "Page one contains the institute JEE course eligibility details and schedules.",
             "Page two covers hostel support, library hours, and scholarship test dates.",
         ]
     )

@@ -1,4 +1,4 @@
-"""Evaluation runner for VidyaPath Academy 50-question test set and prompt-injection test.
+"""Evaluation runner for the 50-question admissions test set and prompt-injection test.
 
 Usage:
   python scripts/evaluate.py --smoke              # Download embeddings & test 1 live question
@@ -61,7 +61,7 @@ def _mode_to_retrieval(mode: str) -> RetrievalMode:
         return "vector"
     if mode in ("hybrid", "render_free"):
         return "hybrid"
-    if mode in ("hybrid_rerank", "hybrid_rerank_tuned"):
+    if mode in ("hybrid_rerank", "hybrid_rerank_tuned", "post_rename_hybrid_rerank"):
         return "hybrid_rerank"
     raise ValueError(f"Unsupported mode: {mode}")
 
@@ -362,7 +362,7 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
         f"- **Chunking:** `chunk_size={settings.chunk_size}`, `chunk_overlap={settings.chunk_overlap}`, `top_k={top_k}`",
         f"- **API Errors (excluded from refusals):** {summary['api_errors']}",
         "",
-        "## VidyaPath Academy 50-Question Results",
+        "## Admissions Desk 50-Question Results",
         "",
         "| Measure | Target | Actual |",
         "| --- | --- | --- |",

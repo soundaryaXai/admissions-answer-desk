@@ -40,7 +40,7 @@ def test_static_ui_and_meta_endpoints():
     meta = client.get("/api/meta")
     assert meta.status_code == 200
     body = meta.json()
-    assert body["institute_name"] == "VidyaPath Academy"
+    assert body["institute_name"] == "Admissions Desk"
     assert len(body["sample_questions"]) >= 5
     assert "api_key" not in meta.text.lower()
 

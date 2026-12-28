@@ -46,7 +46,7 @@ def _make_pdf(text: str) -> bytes:
 
 def test_ask_returns_cited_answer_from_uploaded_pdf():
     client = _make_client()
-    pdf = _make_pdf("VidyaPath Academy JEE Pinnacle annual fee is INR 1,45,000 for 2026-27.")
+    pdf = _make_pdf("The institute JEE Pinnacle annual fee is INR 1,45,000 for 2026-27.")
     up = client.post(
         "/api/upload",
         files={"file": ("fee_brochure.pdf", pdf, "application/pdf")},
