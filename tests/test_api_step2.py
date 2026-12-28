@@ -31,7 +31,7 @@ class SmartStubGenerator:
 
 def _make_client() -> TestClient:
     store = VectorStore(embedder=SimpleHashEmbedder(), ephemeral_shared=True)
-    app = create_app(vector_store=store, generator=SmartStubGenerator())
+    app = create_app(vector_store=store, generator=SmartStubGenerator(), retrieval_mode="vector")
     return TestClient(app)
 
 

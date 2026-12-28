@@ -8,7 +8,7 @@ from tests.test_vector_store import SimpleHashEmbedder
 
 def _make_client() -> TestClient:
     store = VectorStore(embedder=SimpleHashEmbedder(), ephemeral_shared=True)
-    app = create_app(vector_store=store)
+    app = create_app(vector_store=store, retrieval_mode="vector")
     return TestClient(app)
 
 

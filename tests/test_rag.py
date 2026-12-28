@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from app.generator import GeminiAnswerGenerator, SYSTEM_INSTRUCTION, build_user_prompt
 from app.models import Chunk, GeneratedAnswer, RawCitation, RetrievedChunk
 from app.rag import RAGPipeline
+from app.retrieval import HybridRetriever
 from app.vector_store import VectorStore
 from app.verifier import REFUSAL_MESSAGE
 from tests.test_vector_store import SimpleHashEmbedder
@@ -43,7 +44,11 @@ def test_rag_skips_llm_only_when_nothing_retrieved():
     stub = StubGenerator(
         GeneratedAnswer(supported=True, answer="Should not be called [1].", citations=[])
     )
-    pipeline = RAGPipeline(vector_store=empty_store, generator=stub)
+    pipeline = RAGPipeline(
+        vector_store=empty_store,
+        generator=stub,
+        retriever=HybridRetriever(empty_store, mode="vector"),
+    )
 
     res = pipeline.answer_question("What is the hostel fee?")
     assert stub.called is False
@@ -58,7 +63,11 @@ def test_rag_calls_llm_without_cosine_cutoff_and_logs_scores(caplog):
     stub = StubGenerator(
         GeneratedAnswer(supported=False, answer="", citations=[])
     )
-    pipeline = RAGPipeline(vector_store=store, generator=stub)
+    pipeline = RAGPipeline(
+        vector_store=store,
+        generator=stub,
+        retriever=HybridRetriever(store, mode="vector"),
+    )
 
     with caplog.at_level(logging.INFO, logger="admissions_assistant.rag"):
         # Unrelated query yields low similarity score, yet LLM is still called
@@ -86,7 +95,11 @@ def test_rag_returns_verified_cited_answer():
             ],
         )
     )
-    pipeline = RAGPipeline(vector_store=store, generator=stub)
+    pipeline = RAGPipeline(
+        vector_store=store,
+        generator=stub,
+        retriever=HybridRetriever(store, mode="vector"),
+    )
 
     res = pipeline.answer_question("What is the JEE Pinnacle fee?")
     assert res.answered is True
@@ -111,7 +124,11 @@ def test_rag_refuses_when_citation_verification_fails():
             ],
         )
     )
-    pipeline = RAGPipeline(vector_store=store, generator=stub)
+    pipeline = RAGPipeline(
+        vector_store=store,
+        generator=stub,
+        retriever=HybridRetriever(store, mode="vector"),
+    )
 
     res = pipeline.answer_question("What is the JEE Pinnacle fee?")
     assert res.answered is False

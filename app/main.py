@@ -20,7 +20,7 @@ from app.models import (
 )
 from app.rag import RAGPipeline
 from app.rate_limit import SlidingWindowRateLimiter
-from app.retrieval import HybridRetriever
+from app.retrieval import HybridRetriever, RetrievalMode
 from app.vector_store import VectorStore
 
 STATIC_DIR = settings.base_dir / "static"
@@ -47,9 +47,10 @@ def create_app(
     generator: AnswerGenerator | None = None,
     preload_demo: bool = False,
     rate_limit_per_minute: int | None = None,
+    retrieval_mode: RetrievalMode | None = None,
 ) -> FastAPI:
     store = vector_store or VectorStore()
-    retriever = HybridRetriever(vector_store=store)
+    retriever = HybridRetriever(vector_store=store, mode=retrieval_mode)
     gen = generator or GeminiAnswerGenerator()
     limiter = SlidingWindowRateLimiter(
         max_requests=(
