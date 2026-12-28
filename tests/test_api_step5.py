@@ -28,6 +28,9 @@ def test_static_ui_and_meta_endpoints():
     home = client.get("/")
     assert home.status_code == 200
     assert "Ask us about admissions" in home.text
+    assert "with the source shown" in home.text
+    assert "exact page citations" not in home.text
+    assert "Example answer" in home.text
     assert "Looking through the brochure" in home.text
     assert "automated assistant" in home.text.lower()
 
@@ -41,7 +44,15 @@ def test_static_ui_and_meta_endpoints():
     assert meta.status_code == 200
     body = meta.json()
     assert body["institute_name"] == "Admissions Desk"
-    assert len(body["sample_questions"]) >= 5
+    assert len(body["sample_questions"]) == 10
+    group_names = [g["group"] for g in body["sample_question_groups"]]
+    assert group_names == [
+        "Fees",
+        "Batches",
+        "Scholarships",
+        "Policies",
+        "Not in our documents (see how it responds)",
+    ]
     assert "api_key" not in meta.text.lower()
 
 

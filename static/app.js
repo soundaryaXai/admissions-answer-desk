@@ -44,6 +44,27 @@
   const panelTitle = document.getElementById("panel-title");
   const panelPassage = document.getElementById("panel-passage");
   const closePanelBtn = document.getElementById("close-panel-btn");
+  const exampleInlineCite = document.getElementById("example-inline-cite");
+  const exampleFootnoteBtn = document.getElementById("example-footnote-btn");
+
+  const EXAMPLE_CITATION = {
+    index: 1,
+    chunk_id: "fee_brochure_pdf_p1_c1",
+    label: "Fee brochure, page 1",
+    source_file: "fee_brochure.pdf",
+    page: 1,
+    passage:
+      "| Course Name | Annual Tuition | Study Material | Registration |\n" +
+      "| --- | --- | --- | --- |\n" +
+      "| JEE Pinnacle (2-Year) | INR 1,45,000 | INR 12,000 | INR 5,000 |\n" +
+      "| JEE Sprint (1-Year) | INR 1,42,000 | INR 10,000 | INR 5,000 |\n" +
+      "| JEE Dropper Ranker | INR 1,18,000 | INR 10,000 | INR 5,000 |\n" +
+      "| NEET Sankalp (2-Year) | INR 1,35,000 | INR 11,000 | INR 5,000 |\n" +
+      "| NEET Repeaters (10-Mo) | INR 1,15,000 | INR 9,000 | INR 5,000 |\n" +
+      "| Foundation Class 9 | INR 54,000 | INR 6,000 | INR 3,000 |\n" +
+      "| Foundation Class 10 | INR 58,000 | INR 6,000 | INR 3,000 |",
+    quote: "JEE Pinnacle (2-Year) | INR 1,45,000",
+  };
 
   function showError(message) {
     errorBanner.textContent = message;
@@ -444,7 +465,35 @@
       if (meta.followup_questions && typeof meta.followup_questions === "object") {
         state.followupQuestions = meta.followup_questions;
       }
-      if (Array.isArray(meta.sample_questions)) {
+      if (Array.isArray(meta.sample_question_groups) && meta.sample_question_groups.length > 0) {
+        sampleContainer.innerHTML = "";
+        for (const grp of meta.sample_question_groups) {
+          const groupEl = document.createElement("div");
+          groupEl.className = "sample-group";
+
+          const titleEl = document.createElement("h3");
+          titleEl.className = "sample-group-title";
+          titleEl.textContent = grp.group;
+          groupEl.appendChild(titleEl);
+
+          const btnRow = document.createElement("div");
+          btnRow.className = "sample-group-buttons";
+          for (const q of grp.questions || []) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sample-button";
+            btn.textContent = q;
+            btn.addEventListener("click", () => {
+              questionInput.value = q;
+              updateCharCount();
+              submitQuestion(q);
+            });
+            btnRow.appendChild(btn);
+          }
+          groupEl.appendChild(btnRow);
+          sampleContainer.appendChild(groupEl);
+        }
+      } else if (Array.isArray(meta.sample_questions)) {
         sampleContainer.innerHTML = "";
         for (const q of meta.sample_questions) {
           const btn = document.createElement("button");
@@ -531,6 +580,13 @@
       uploadButton.disabled = false;
     }
   });
+
+  if (exampleInlineCite) {
+    exampleInlineCite.addEventListener("click", () => openSourcePanel(EXAMPLE_CITATION));
+  }
+  if (exampleFootnoteBtn) {
+    exampleFootnoteBtn.addEventListener("click", () => openSourcePanel(EXAMPLE_CITATION));
+  }
 
   closePanelBtn.addEventListener("click", closeSourcePanel);
   panelBackdrop.addEventListener("click", closeSourcePanel);

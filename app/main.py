@@ -29,13 +29,51 @@ from app.vector_store import VectorStore
 
 STATIC_DIR = settings.base_dir / "static"
 
-SAMPLE_QUESTIONS = [
-    "What is the annual tuition fee for JEE Pinnacle?",
-    "How is the three-instalment fee plan split and when are instalments due?",
-    "What are the days and timings for the Weekday Evening batch?",
-    "How much tuition fee is refunded if a student withdraws 10 days after the batch starts?",
-    "Does the institute have hostel or bus facilities?",
-    "Do you offer coaching for CUET or SAT exams?",
+SAMPLE_QUESTION_GROUPS: list[dict[str, object]] = [
+    {
+        "group": "Fees",
+        "expect_answered": True,
+        "questions": [
+            "What is the annual tuition fee for JEE Pinnacle?",
+            "How is the three-instalment fee plan split and when are instalments due?",
+        ],
+    },
+    {
+        "group": "Batches",
+        "expect_answered": True,
+        "questions": [
+            "What are the days and timings for the Weekday Evening batch?",
+            "How long is the NEET Repeaters programme?",
+        ],
+    },
+    {
+        "group": "Scholarships",
+        "expect_answered": True,
+        "questions": [
+            "What tuition waiver does a student in the top 5% of the MST receive?",
+            "Can we combine the sibling discount with an MST scholarship?",
+        ],
+    },
+    {
+        "group": "Policies",
+        "expect_answered": True,
+        "questions": [
+            "How much tuition fee is refunded if a student withdraws 10 days after the batch starts?",
+            "Does the institute have hostel or bus facilities?",
+        ],
+    },
+    {
+        "group": "Not in our documents (see how it responds)",
+        "expect_answered": False,
+        "questions": [
+            "Do you offer coaching for CUET or SAT exams?",
+            "Is there a canteen or lunch meal plan available at the campus?",
+        ],
+    },
+]
+
+SAMPLE_QUESTIONS: list[str] = [
+    q for grp in SAMPLE_QUESTION_GROUPS for q in grp["questions"]  # type: ignore[union-attr]
 ]
 
 # Strictly tested, answerable questions from data/eval/test_questions.csv (Q01-Q35)
@@ -154,6 +192,7 @@ def create_app(
                 "max_upload_mb": settings.max_upload_mb,
             },
             "sample_questions": SAMPLE_QUESTIONS,
+            "sample_question_groups": SAMPLE_QUESTION_GROUPS,
             "followup_questions": TESTED_FOLLOWUP_QUESTIONS,
         }
 

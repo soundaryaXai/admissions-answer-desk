@@ -15,7 +15,7 @@
       </div>
       <h1 class="page-title">Ask us about admissions</h1>
       <p class="page-subtitle">
-        Questions about fees, courses, batch timings, eligibility, or refunds are answered directly from our brochures with exact page citations.
+        Questions about fees, courses, batch timings, eligibility, or refunds are answered directly from our brochures with the source shown.
       </p>
     </header>
 
@@ -56,7 +56,24 @@
 
       <section class="answers-section" id="answers-section" aria-label="Answers">
         <div id="empty-state" class="empty-state">
-          <p>Select a question above or type your own to look up the relevant brochure passage.</p>
+          <div class="example-answer-card">
+            <p class="example-eyebrow">Example answer</p>
+            <h2 class="answer-question">What is the annual tuition fee for JEE Pinnacle?</h2>
+            <p class="answer-body">
+              The annual tuition fee for JEE Pinnacle (2-Year) is INR 1,45,000
+              <button type="button" class="inline-cite" id="example-inline-cite" title="Open source: Fee brochure, page 1">[1]</button>.
+            </p>
+            <div class="sources-block">
+              <p class="sources-count">1 source</p>
+              <ul class="footnotes-list">
+                <li>
+                  <button type="button" class="footnote-button" id="example-footnote-btn">
+                    [1] Fee brochure, page 1
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div id="answers-list" class="answers-list"></div>
       </section>
