@@ -196,3 +196,37 @@ class VectorStore:
             else []
         )
         return {"shared": shared_sources, "session": session_sources}
+
+    def get_all_passages(self, session_id: str | None = None) -> list[RetrievedChunk]:
+        """Return all stored chunks visible to this session (for BM25 keyword search)."""
+
+        def _dump_col(col, scope: str) -> list[RetrievedChunk]:
+            if col is None or col.count() == 0:
+                return []
+            res = col.get(include=["documents", "metadatas"])
+            ids = res.get("ids") or []
+            docs = res.get("documents") or []
+            metas = res.get("metadatas") or []
+            items: list[RetrievedChunk] = []
+            for chunk_id, doc_text, meta in zip(ids, docs, metas):
+                raw_page = meta.get("page", _FAQ_PAGE_SENTINEL)
+                page = None if raw_page == _FAQ_PAGE_SENTINEL else int(raw_page)
+                items.append(
+                    RetrievedChunk(
+                        chunk_id=chunk_id,
+                        source_file=str(meta["source_file"]),
+                        page=page,
+                        text=doc_text,
+                        score=0.0,
+                        doc_type=meta["doc_type"],
+                        scope=scope,  # type: ignore[arg-type]
+                    )
+                )
+            return items
+
+        passages = _dump_col(self._get_shared_collection(), scope="shared")
+        if session_id:
+            passages.extend(
+                _dump_col(self._get_session_collection(session_id, create=False), scope="session")
+            )
+        return passages
