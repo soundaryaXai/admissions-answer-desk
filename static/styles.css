@@ -316,11 +316,24 @@ body {
   color: #FFFFFF;
 }
 
+.sources-block {
+  padding-top: 0.7rem;
+  border-top: 1px dotted var(--border-rule);
+}
+
+.sources-count {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
 .footnotes-list {
   list-style: none;
   margin: 0;
-  padding: 0.65rem 0 0;
-  border-top: 1px dotted var(--border-rule);
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
@@ -361,6 +374,93 @@ body {
   margin: 0;
   font-size: 0.9rem;
   color: var(--ink-secondary);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.contact-demo-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.825rem;
+  color: var(--ink-secondary);
+}
+
+/* Entry footer: Report wrong answer + tested follow-up chips */
+.entry-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.report-button {
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+
+.report-button:hover:not(:disabled) {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.report-button:disabled {
+  cursor: default;
+  color: var(--ink-secondary);
+}
+
+.report-status {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.followups-block {
+  margin-top: 1rem;
+}
+
+.followups-label {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.followup-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.followup-chip {
+  text-align: left;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.835rem;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-rule);
+  border-radius: 4px;
+  cursor: pointer;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+.followup-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Documents & session upload */

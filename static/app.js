@@ -13,6 +13,7 @@
     maxQuestionChars: 500,
     maxUploadMb: 5,
     busy: false,
+    followupQuestions: {},
   };
 
   // DOM references
@@ -131,6 +132,70 @@
     }
   }
 
+  function pickFollowups(data) {
+    const groups = state.followupQuestions || {};
+    const qLower = (data.question || "").toLowerCase();
+    const sourcesText = (data.citations || []).map((c) => c.source_file || "").join(" ").toLowerCase();
+    const combined = `${qLower} ${sourcesText}`;
+
+    let topic = "general";
+    if (/refund|withdraw|cancel/.test(combined)) {
+      topic = "refunds";
+    } else if (/fee|tuition|instalment|discount|scholarship|vmst|gst|cash/.test(combined)) {
+      topic = "fees";
+    } else if (/batch|timing|duration|month|weekend|weekday|transfer|course/.test(combined)) {
+      topic = "batches";
+    } else if (/eligib|document|date|start|late|attendance|admission|marks/.test(combined)) {
+      topic = "admissions";
+    }
+
+    const primary = Array.isArray(groups[topic]) ? groups[topic] : [];
+    const fallback = Array.isArray(groups.general) ? groups.general : [];
+    const pool = [...primary, ...fallback];
+
+    const seen = new Set([qLower.trim()]);
+    const chosen = [];
+    for (const q of pool) {
+      const norm = q.toLowerCase().trim();
+      if (!seen.has(norm)) {
+        seen.add(norm);
+        chosen.push(q);
+      }
+      if (chosen.length >= 3) break;
+    }
+    return chosen;
+  }
+
+  async function sendWrongAnswerReport(data, buttonEl, statusEl) {
+    buttonEl.disabled = true;
+    statusEl.textContent = "Saving report…";
+    statusEl.hidden = false;
+
+    try {
+      const res = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: data.question,
+          answer: data.answer,
+          answered: Boolean(data.answered),
+          citation_labels: (data.citations || []).map((c) => c.label),
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        statusEl.textContent = body.detail || "Could not save report right now.";
+        buttonEl.disabled = false;
+        return;
+      }
+      buttonEl.textContent = "Reported";
+      statusEl.textContent = body.message || "Reported. Saved without personal details.";
+    } catch (_err) {
+      statusEl.textContent = "Could not save report right now.";
+      buttonEl.disabled = false;
+    }
+  }
+
   function prependAnswerEntry(data) {
     emptyState.hidden = true;
 
@@ -149,6 +214,15 @@
       article.appendChild(body);
 
       if (data.citations && data.citations.length > 0) {
+        const sourcesBlock = document.createElement("div");
+        sourcesBlock.className = "sources-block";
+
+        const countLabel = document.createElement("p");
+        countLabel.className = "sources-count";
+        countLabel.textContent =
+          data.citations.length === 1 ? "1 source" : `${data.citations.length} sources`;
+        sourcesBlock.appendChild(countLabel);
+
         const list = document.createElement("ul");
         list.className = "footnotes-list";
         for (const cit of data.citations) {
@@ -161,7 +235,8 @@
           li.appendChild(btn);
           list.appendChild(li);
         }
-        article.appendChild(list);
+        sourcesBlock.appendChild(list);
+        article.appendChild(sourcesBlock);
       }
     } else {
       const box = document.createElement("div");
@@ -177,8 +252,86 @@
         contact.className = "refusal-contact";
         contact.textContent = `${data.contact.phone} · ${data.contact.hours}`;
         box.appendChild(contact);
+
+        const actions = document.createElement("div");
+        actions.className = "contact-actions";
+
+        const demoNote = document.createElement("p");
+        demoNote.className = "contact-demo-note";
+        demoNote.hidden = true;
+
+        const showDemoContactNotice = (actionLabel) => {
+          demoNote.textContent = `Demo mode: "${actionLabel}" does not dial or message anyone. In a live deployment, this would connect to ${data.contact.phone} (${data.contact.hours}).`;
+          demoNote.hidden = false;
+        };
+
+        const callBtn = document.createElement("button");
+        callBtn.type = "button";
+        callBtn.className = "secondary-button";
+        callBtn.textContent = "Call front desk";
+        callBtn.addEventListener("click", () => showDemoContactNotice("Call front desk"));
+
+        const msgBtn = document.createElement("button");
+        msgBtn.type = "button";
+        msgBtn.className = "secondary-button";
+        msgBtn.textContent = "Message front desk";
+        msgBtn.addEventListener("click", () => showDemoContactNotice("Message front desk"));
+
+        actions.appendChild(callBtn);
+        actions.appendChild(msgBtn);
+        box.appendChild(actions);
+        box.appendChild(demoNote);
       }
       article.appendChild(box);
+    }
+
+    // Anonymous "Report wrong answer" control (no personal details saved)
+    const actionsRow = document.createElement("div");
+    actionsRow.className = "entry-actions-row";
+
+    const reportBtn = document.createElement("button");
+    reportBtn.type = "button";
+    reportBtn.className = "report-button";
+    reportBtn.textContent = "Report wrong answer";
+
+    const reportStatus = document.createElement("p");
+    reportStatus.className = "report-status";
+    reportStatus.hidden = true;
+
+    reportBtn.addEventListener("click", () =>
+      sendWrongAnswerReport(data, reportBtn, reportStatus)
+    );
+    actionsRow.appendChild(reportBtn);
+    actionsRow.appendChild(reportStatus);
+    article.appendChild(actionsRow);
+
+    // Follow-up chips using only tested, answerable questions
+    const followups = pickFollowups(data);
+    if (followups.length > 0) {
+      const fBlock = document.createElement("div");
+      fBlock.className = "followups-block";
+
+      const fLabel = document.createElement("p");
+      fLabel.className = "followups-label";
+      fLabel.textContent = "Related questions";
+      fBlock.appendChild(fLabel);
+
+      const fList = document.createElement("div");
+      fList.className = "followup-list";
+      for (const fq of followups) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "followup-chip";
+        chip.textContent = fq;
+        chip.addEventListener("click", () => {
+          questionInput.value = fq;
+          updateCharCount();
+          submitQuestion(fq);
+        });
+        fList.appendChild(chip);
+      }
+      fBlock.appendChild(fList);
+      article.appendChild(fBlock);
     }
 
     answersList.prepend(article);
@@ -287,6 +440,9 @@
         questionInput.maxLength = state.maxQuestionChars;
         maxUploadMbEl.textContent = String(state.maxUploadMb);
         updateCharCount();
+      }
+      if (meta.followup_questions && typeof meta.followup_questions === "object") {
+        state.followupQuestions = meta.followup_questions;
       }
       if (Array.isArray(meta.sample_questions)) {
         sampleContainer.innerHTML = "";
