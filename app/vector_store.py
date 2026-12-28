@@ -1,6 +1,7 @@
 import re
 from pathlib import Path
 from typing import Protocol
+from uuid import uuid4
 
 import chromadb
 
@@ -54,6 +55,7 @@ class VectorStore:
         ephemeral_shared: bool = False,
     ):
         self.embedder: Embedder = embedder or SentenceTransformerEmbedder()
+        self._namespace = f"ephem_{uuid4().hex[:8]}_" if ephemeral_shared else ""
         if ephemeral_shared:
             self._shared_client = chromadb.EphemeralClient()
         else:
@@ -66,12 +68,12 @@ class VectorStore:
 
     def _get_shared_collection(self):
         return self._shared_client.get_or_create_collection(
-            name=SHARED_COLLECTION_NAME,
+            name=f"{self._namespace}{SHARED_COLLECTION_NAME}",
             metadata={"hnsw:space": "cosine"},
         )
 
     def _get_session_collection(self, session_id: str, create: bool = True):
-        name = _session_collection_name(session_id)
+        name = f"{self._namespace}{_session_collection_name(session_id)}"
         if create:
             return self._session_client.get_or_create_collection(
                 name=name,
