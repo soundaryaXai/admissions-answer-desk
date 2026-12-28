@@ -51,3 +51,53 @@ class RetrieveRequest(BaseModel):
 class RetrieveResponse(BaseModel):
     question: str
     passages: list[RetrievedChunk]
+
+
+class ContactInfo(BaseModel):
+    institute_name: str
+    phone: str
+    hours: str
+
+
+class RawCitation(BaseModel):
+    """Citation reference emitted by the LLM before programmatic verification."""
+
+    index: int = Field(..., ge=1)
+    chunk_id: str
+    quote: str
+
+
+class GeneratedAnswer(BaseModel):
+    """Structured output returned by the grounded answer generator."""
+
+    supported: bool
+    answer: str
+    citations: list[RawCitation] = Field(default_factory=list)
+
+
+class Citation(BaseModel):
+    """Verified citation returned to the frontend for footnote and side-panel display."""
+
+    index: int = Field(..., ge=1)
+    chunk_id: str
+    label: str  # e.g. "Fee brochure, page 3" or "FAQ"
+    source_file: str
+    page: int | None = None
+    passage: str
+    quote: str
+
+
+class AskRequest(BaseModel):
+    question: str = Field(..., min_length=1)
+    session_id: str | None = None
+    top_k: int = Field(default=5, ge=1, le=20)
+
+
+class AskResponse(BaseModel):
+    question: str
+    answered: bool
+    answer: str
+    citations: list[Citation] = Field(default_factory=list)
+    contact: ContactInfo | None = None
+    refusal_reason: str | None = None
+    latency_ms: int = 0
