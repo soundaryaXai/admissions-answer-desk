@@ -1,4 +1,4 @@
-# 1-Minute Demo Video Script — Source-Cited Admissions Assistant
+# 1-Minute Demo Video Script — Admissions Desk
 
 **Target length:** 55–60 seconds  
 **Audience:** Prospective freelance clients (coaching institutes, training centers, schools, clinics, or any business with repetitive front-desk document queries)  

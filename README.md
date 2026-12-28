@@ -2,9 +2,7 @@
 
 A document-grounded admissions desk web assistant that answers student and parent questions **strictly from uploaded brochures and FAQs**, links every claim to its exact source passage with soft-yellow highlights, and refuses clearly when support is missing.
 
-Built as a complete portfolio demonstration using a fictional coaching institute (**VidyaPath Academy**). The documents and branding are modular and can be swapped for any institute, school, clinic, or business front desk.
-
-![VidyaPath Academy Admissions Desk](docs/screenshots/desktop-home.png)
+Built as a complete portfolio demonstration using fictional coaching institute documents (**Admissions Desk** — demo using fictional data). The documents and branding are modular and can be swapped for any institute, school, clinic, or business front desk.
 
 ---
 
@@ -24,10 +22,11 @@ Evaluated on **50 pre-written questions** (35 answerable + 15 unanswerable, incl
 
 | Run | Retrieval Setup | Hit@1 | MRR | Verified Cited Answers (Target >= 30/35) | Correct Refusals (Target >= 14/15) | API Errors | Median Latency | Prompt Injection |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `baseline` | Vector only | 29/35 | 0.9000 | 33/35 | 15/15 | 0 | 1,169 ms | 2/2 |
-| `hybrid` | Vector + BM25 (RRF) | 31/35 | 0.9214 | 33/35 | 15/15 | 0 | 1,106 ms | 1/2 *(safe refusal)* |
-| `hybrid_rerank` | Vector + BM25 (RRF) + CrossEncoder | 32/35 | 0.9571 | 33/35 | 15/15 | 0 | 1,649 ms | 2/2 |
-| `hybrid_rerank_tuned` *(prompt tuned)* | Same + tightened citation instruction | **32/35** | **0.9571** | **35/35** | **15/15** | **0** | **1,935 ms** | **2/2** |
+| `post_rename_hybrid_rerank` *(current)* | Vector + BM25 (RRF) + CrossEncoder | **32/35** | **0.9500** | **33/35** *(34/35 verified correct)* | **15/15** | **0** | **2,441 ms** | **2/2** |
+| `baseline` *(before rename)* | Vector only | 29/35 | 0.9000 | 33/35 | 15/15 | 0 | 1,169 ms | 2/2 |
+| `hybrid` *(before rename)* | Vector + BM25 (RRF) | 31/35 | 0.9214 | 33/35 | 15/15 | 0 | 1,106 ms | 1/2 *(safe refusal)* |
+| `hybrid_rerank` *(before rename)* | Vector + BM25 (RRF) + CrossEncoder | 32/35 | 0.9571 | 33/35 | 15/15 | 0 | 1,649 ms | 2/2 |
+| `hybrid_rerank_tuned` *(before rename, prompt tuned)* | Same + tightened citation instruction | 32/35 | 0.9571 | 35/35 | 15/15 | 0 | 1,935 ms | 2/2 |
 
 Read the full failure analysis, retrieval comparison, and prompt-tuning disclosure in **[EVALUATION_REPORT.md](EVALUATION_REPORT.md)**.
 
@@ -74,7 +73,7 @@ cp .env.example .env
 # 4. Run the test suite (46 tests)
 pytest -v
 
-# 5. Start the web app (auto-preloads the 5 VidyaPath Academy demo documents)
+# 5. Start the web app (auto-preloads the 5 fictional demo documents)
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -103,7 +102,7 @@ python scripts/compare_evals.py
 
 - `app/` — FastAPI app, PDF/FAQ extractor, chunker, ChromaDB store, BM25/RRF/CrossEncoder retriever, Gemini generator, citation verifier, rate limiter
 - `static/` — Vanilla HTML/CSS/JS editorial front-desk UI
-- `data/demo_docs/` — Fictional VidyaPath Academy brochures (4 PDFs + `faq.txt`)
+- `data/demo_docs/` — Fictional admissions brochures (4 PDFs + `faq.txt`)
 - `data/eval/` — 50-question CSV, prompt-injection test PDF, and archived evaluation JSON/Markdown logs
 - `scripts/` — Dataset generator, evaluation runner, and 3-way comparison script
 - `tests/` — 46 unit and API integration tests
