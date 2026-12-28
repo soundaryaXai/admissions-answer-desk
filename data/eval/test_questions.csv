@@ -9,9 +9,9 @@ Q07,Is any security deposit required at admission?,true,"No security deposit is 
 Q08,How much discount do we get if we pay the full year fee upfront?,true,"A 5% discount on the annual tuition fee if paid in full at least 15 days before the batch start date (does not apply to study material or registration).",fee_brochure.pdf,2,reworded
 Q09,How is the three-instalment fee plan split and when are instalments due?,true,"50% of tuition plus full registration and study material fees at admission, 25% of tuition 60 calendar days after batch start, and 25% 120 calendar days after batch start.",fee_brochure.pdf,2,direct_fact
 Q10,What is the penalty if an instalment payment is delayed?,true,"There is a 7-day grace period, after which a late fee of INR 500 per week is charged.",fee_brochure.pdf,2,reworded
-Q11,Can I pay INR 25,000 in cash at the admissions counter?,true,"No, cash payments above INR 10,000 are not accepted.",fee_brochure.pdf,2,reworded
+Q11,"Can I pay INR 25,000 in cash at the admissions counter?",true,"No, cash payments above INR 10,000 are not accepted.",fee_brochure.pdf,2,reworded
 Q12,What tuition waiver does a student in the top 5% of the VMST receive?,true,"A 60% tuition fee waiver.",fee_brochure.pdf,3,table_lookup
-Q13,If my child ranks in the top 10% of the scholarship test, how much waiver do they get?,true,"Top 6% to 15% receive a 40% tuition fee waiver.",fee_brochure.pdf,3,table_reworded
+Q13,"If my child ranks in the top 10% of the scholarship test, how much waiver do they get?",true,"Top 6% to 15% receive a 40% tuition fee waiver.",fee_brochure.pdf,3,table_reworded
 Q14,When is the VidyaPath Merit Scholarship Test held?,true,"On the second Sunday of February and the second Sunday of April each year.",fee_brochure.pdf,3,direct_fact
 Q15,Can we combine the sibling discount with a VMST scholarship?,true,"No, VMST scholarships cannot be stacked with the sibling discount or lump-sum discount; the single highest eligible discount is applied.",fee_brochure.pdf,3,reworded
 Q16,What is the maximum number of students allowed in one classroom batch?,true,"Every classroom batch is capped at 32 students.",course_and_batch_list.pdf,1,direct_fact
