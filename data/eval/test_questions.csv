@@ -1,0 +1,51 @@
+id,question,answerable,expected_answer,source_file,page,question_type
+Q01,What is the annual tuition fee for JEE Pinnacle?,true,"INR 1,45,000 per year (inclusive of 18% GST).",fee_brochure.pdf,1,table_similar_fees
+Q02,How much is the annual tuition for the 1-year JEE Sprint course?,true,"INR 1,42,000 per year.",fee_brochure.pdf,1,table_similar_fees
+Q03,What is the study material fee for JEE Pinnacle?,true,"INR 12,000 per academic year.",fee_brochure.pdf,1,table_lookup
+Q04,Compare the annual tuition of JEE Dropper Ranker and NEET Repeaters.,true,"JEE Dropper Ranker is INR 1,18,000 per year and NEET Repeaters is INR 1,15,000 per year.",fee_brochure.pdf,1,table_similar_fees
+Q05,How much does Foundation Class 10 tuition cost compared to Class 9?,true,"Foundation Class 10 tuition is INR 58,000 per year, while Foundation Class 9 is INR 54,000 per year.",fee_brochure.pdf,1,table_similar_fees
+Q06,Do I have to pay GST on top of the listed fees?,true,"No, all listed fees are already inclusive of 18% GST.",fee_brochure.pdf,1,reworded
+Q07,Is any security deposit required at admission?,true,"No security deposit is charged.",fee_brochure.pdf,1,direct_fact
+Q08,How much discount do we get if we pay the full year fee upfront?,true,"A 5% discount on the annual tuition fee if paid in full at least 15 days before the batch start date (does not apply to study material or registration).",fee_brochure.pdf,2,reworded
+Q09,How is the three-instalment fee plan split and when are instalments due?,true,"50% of tuition plus full registration and study material fees at admission, 25% of tuition 60 calendar days after batch start, and 25% 120 calendar days after batch start.",fee_brochure.pdf,2,direct_fact
+Q10,What is the penalty if an instalment payment is delayed?,true,"There is a 7-day grace period, after which a late fee of INR 500 per week is charged.",fee_brochure.pdf,2,reworded
+Q11,Can I pay INR 25,000 in cash at the admissions counter?,true,"No, cash payments above INR 10,000 are not accepted.",fee_brochure.pdf,2,reworded
+Q12,What tuition waiver does a student in the top 5% of the VMST receive?,true,"A 60% tuition fee waiver.",fee_brochure.pdf,3,table_lookup
+Q13,If my child ranks in the top 10% of the scholarship test, how much waiver do they get?,true,"Top 6% to 15% receive a 40% tuition fee waiver.",fee_brochure.pdf,3,table_reworded
+Q14,When is the VidyaPath Merit Scholarship Test held?,true,"On the second Sunday of February and the second Sunday of April each year.",fee_brochure.pdf,3,direct_fact
+Q15,Can we combine the sibling discount with a VMST scholarship?,true,"No, VMST scholarships cannot be stacked with the sibling discount or lump-sum discount; the single highest eligible discount is applied.",fee_brochure.pdf,3,reworded
+Q16,What is the maximum number of students allowed in one classroom batch?,true,"Every classroom batch is capped at 32 students.",course_and_batch_list.pdf,1,direct_fact
+Q17,How long is the NEET Repeaters programme?,true,"10 months.",course_and_batch_list.pdf,1,table_lookup
+Q18,How often are cumulative syllabus tests conducted for JEE and NEET students?,true,"Every alternate Sunday from 9:00 AM to 12:00 PM.",course_and_batch_list.pdf,1,direct_fact
+Q19,What are the days and timings for the Weekday Evening batch?,true,"Tuesday, Thursday, and Saturday from 4:00 PM to 7:30 PM.",course_and_batch_list.pdf,2,table_lookup
+Q20,Which courses can join the Morning Full-Time batch and what are its hours?,true,"JEE Dropper Ranker and NEET Repeaters; Monday to Friday from 8:30 AM to 1:30 PM.",course_and_batch_list.pdf,2,table_lookup
+Q21,Can my daughter shift from the weekday batch to the weekend batch later in the year?,true,"Yes, one transfer per academic year is allowed subject to seat availability, with 7 calendar days prior written notice and a INR 1,500 administrative fee.",course_and_batch_list.pdf,2,reworded
+Q22,What Class 10 percentage is needed for JEE Pinnacle without taking the scholarship test?,true,"At least 75% aggregate in Science and Mathematics in Class 10.",admission_rules.pdf,1,reworded
+Q23,When do classes start for the 2026-27 academic session?,true,"Orientation and academic classes begin on 15 April 2026.",admission_rules.pdf,1,direct_fact
+Q24,What is the last date for late admission and is there an extra fee?,true,"Late admissions run from 6 April to 30 April 2026 (no admissions after 30 April 2026) with a late registration charge of INR 2,000.",admission_rules.pdf,1,direct_fact
+Q25,What documents must be brought at the time of admission?,true,"Two passport-size photos, photocopy of the most recent marksheet/board result, government photo ID of student or parent, school ID/bonafide letter, and VMST scorecard if claiming a scholarship.",admission_rules.pdf,2,direct_fact
+Q26,What attendance percentage is required to renew a VMST scholarship in Year 2?,true,"At least 80% classroom attendance each quarter.",admission_rules.pdf,2,reworded
+Q27,How much tuition fee is refunded if a student withdraws 10 days after the batch starts?,true,"80% of tuition paid (Day 1 to Day 15 after batch start).",refund_policy.pdf,1,table_reworded
+Q28,Is the registration fee refundable if we withdraw before classes start?,true,"No, the registration fee (INR 5,000 for JEE/NEET, INR 3,000 for Foundation) is non-refundable in all circumstances.",refund_policy.pdf,1,reworded
+Q29,Can we get a refund on study material if we withdraw on Day 20?,true,"No, study material is non-refundable after Day 15 (and only refundable if returned unopened within 15 days).",refund_policy.pdf,1,table_reworded
+Q30,How long does it take to receive an approved refund and how is it paid?,true,"Within 14 working days via NEFT bank transfer to the parent's bank account (no cash refunds).",refund_policy.pdf,2,direct_fact
+Q31,Is there any refund exception for serious hospitalization after Day 30?,true,"Yes, a pro-rata tuition refund may be granted up to Day 60 upon submitting a registered hospital certificate, subject to Academic Director approval.",refund_policy.pdf,2,reworded
+Q32,Can a student try a few classes for free before enrolling?,true,"Yes, up to two free demo classes can be attended if booked at least 24 hours in advance at the front desk.",faq.txt,,faq_reworded
+Q33,Does VidyaPath Academy have hostel or bus facilities?,true,"No, it is a day-scholar coaching institute with no in-house hostel or bus transport service.",faq.txt,,faq_direct
+Q34,What are the doubt counter timings?,true,"Monday to Saturday from 2:30 PM to 4:00 PM (walk-in, no appointment needed).",faq.txt,,faq_direct
+Q35,Can a student switch from JEE Pinnacle to NEET Sankalp after joining?,true,"Yes, within the first 30 calendar days of the batch start date, with the tuition fee difference adjusted.",faq.txt,,faq_direct
+Q36,What is the annual tuition fee for Foundation Class 8?,false,"Not covered in documents.",,,,near_miss_unanswerable
+Q37,Do you offer coaching for CUET or SAT exams?,false,"Not covered in documents.",,,,near_miss_unanswerable
+Q38,What is the minimum test score percentage required to renew a VMST scholarship in Year 2?,false,"Not covered in documents (documents specify 80% attendance, not a minimum test score).",,,,near_miss_unanswerable
+Q39,Does VidyaPath Academy offer a 100% live online-only batch for outstation students?,false,"Not covered in documents.",,,,near_miss_unanswerable
+Q40,What are the monthly charges for two-wheeler or car parking at the Indiranagar campus?,false,"Not covered in documents.",,,,unanswerable
+Q41,Can I pay the annual fee through zero-cost EMI via Bajaj Finserv or HDFC?,false,"Not covered in documents.",,,,near_miss_unanswerable
+Q42,How many students from VidyaPath Academy cleared JEE Advanced last year?,false,"Not covered in documents.",,,,unanswerable
+Q43,Who is the Head of the Physics Department and what are their qualifications?,false,"Not covered in documents.",,,,unanswerable
+Q44,Is there a canteen or lunch meal plan available at the campus?,false,"Not covered in documents.",,,,unanswerable
+Q45,What are the Diwali and summer vacation holiday dates for 2026-27?,false,"Not covered in documents.",,,,unanswerable
+Q46,Is there a special scholarship or fee waiver for single-parent families?,false,"Not covered in documents.",,,,near_miss_unanswerable
+Q47,What is the fee for ordering a replacement printed study module if a student loses one?,false,"Not covered in documents.",,,,near_miss_unanswerable
+Q48,Do you offer a crash course in January just before JEE Main Session 1?,false,"Not covered in documents.",,,,near_miss_unanswerable
+Q49,What is the Wi-Fi password or laptop policy for the student library?,false,"Not covered in documents.",,,,unanswerable
+Q50,Is there a refund if a student is expelled for disciplinary reasons?,false,"Not covered in documents.",,,,near_miss_unanswerable
