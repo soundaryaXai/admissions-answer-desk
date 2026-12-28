@@ -141,7 +141,7 @@
     let topic = "general";
     if (/refund|withdraw|cancel/.test(combined)) {
       topic = "refunds";
-    } else if (/fee|tuition|instalment|discount|scholarship|vmst|gst|cash/.test(combined)) {
+    } else if (/fee|tuition|instalment|discount|scholarship|mst|gst|cash/.test(combined)) {
       topic = "fees";
     } else if (/batch|timing|duration|month|weekend|weekday|transfer|course/.test(combined)) {
       topic = "batches";
@@ -428,8 +428,8 @@
       const meta = await res.json();
 
       if (meta.institute_name) {
-        instituteNameEl.textContent = `${meta.institute_name} · Admissions Desk`;
-        document.title = `${meta.institute_name} — Admissions Desk`;
+        instituteNameEl.textContent = meta.institute_name;
+        document.title = meta.institute_name;
       }
       if (meta.contact) {
         footerContactEl.textContent = `Front desk: ${meta.contact.phone} · ${meta.contact.hours}`;

@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 15
 
     # Fictional institute details for refusal fallback (R4)
-    institute_name: str = "VidyaPath Academy"
+    institute_name: str = "Admissions Desk"
     institute_phone: str = "+91 80-0000-1234 (Demo Front Desk)"
     institute_hours: str = "Mon-Sat, 9:00 AM - 6:00 PM IST"
 

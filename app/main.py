@@ -34,7 +34,7 @@ SAMPLE_QUESTIONS = [
     "How is the three-instalment fee plan split and when are instalments due?",
     "What are the days and timings for the Weekday Evening batch?",
     "How much tuition fee is refunded if a student withdraws 10 days after the batch starts?",
-    "Does VidyaPath Academy have hostel or bus facilities?",
+    "Does the institute have hostel or bus facilities?",
     "Do you offer coaching for CUET or SAT exams?",
 ]
 
@@ -45,8 +45,8 @@ TESTED_FOLLOWUP_QUESTIONS: dict[str, list[str]] = {
         "How much is the annual tuition for the 1-year JEE Sprint course?",
         "How much discount do we get if we pay the full year fee upfront?",
         "How is the three-instalment fee plan split and when are instalments due?",
-        "What tuition waiver does a student in the top 5% of the VMST receive?",
-        "Can we combine the sibling discount with a VMST scholarship?",
+        "What tuition waiver does a student in the top 5% of the MST receive?",
+        "Can we combine the sibling discount with an MST scholarship?",
     ],
     "batches": [
         "What is the maximum number of students allowed in one classroom batch?",
@@ -60,7 +60,7 @@ TESTED_FOLLOWUP_QUESTIONS: dict[str, list[str]] = {
         "When do classes start for the 2026-27 academic session?",
         "What is the last date for late admission and is there an extra fee?",
         "What documents must be brought at the time of admission?",
-        "What attendance percentage is required to renew a VMST scholarship in Year 2?",
+        "What attendance percentage is required to renew an MST scholarship in Year 2?",
     ],
     "refunds": [
         "How much tuition fee is refunded if a student withdraws 10 days after the batch starts?",
@@ -71,7 +71,7 @@ TESTED_FOLLOWUP_QUESTIONS: dict[str, list[str]] = {
     ],
     "general": [
         "Can a student try a few classes for free before enrolling?",
-        "Does VidyaPath Academy have hostel or bus facilities?",
+        "Does the institute have hostel or bus facilities?",
         "What are the doubt counter timings?",
         "Can a student switch from JEE Pinnacle to NEET Sankalp after joining?",
     ],
@@ -117,8 +117,8 @@ def create_app(
         yield
 
     app = FastAPI(
-        title=f"{settings.institute_name} Admissions Assistant",
-        version="0.5.0",
+        title="Admissions Desk",
+        version="0.6.0",
         lifespan=lifespan,
     )
     app.state.vector_store = store
