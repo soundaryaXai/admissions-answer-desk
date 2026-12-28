@@ -1,8 +1,8 @@
 Q: Can a student attend demo classes before taking admission?
 A: Yes. Every prospective student may attend up to two free demo classes in their target subject before enrolling. Demo slots must be booked at least 24 hours in advance at the front desk.
 
-Q: Does VidyaPath Academy provide hostel accommodation or school bus transport?
-A: No. VidyaPath Academy is strictly a day-scholar coaching institute and does not operate an in-house hostel or bus transport service.
+Q: Does the institute provide hostel accommodation or school bus transport?
+A: No. The institute is strictly a day-scholar coaching institute and does not operate an in-house hostel or bus transport service.
 
 Q: What happens if a student misses a classroom lecture due to illness or school exams?
 A: Recorded video backups of classroom lectures are uploaded to the student portal and remain accessible for 30 days from the date of the class.
@@ -10,7 +10,7 @@ A: Recorded video backups of classroom lectures are uploaded to the student port
 Q: How does doubt-clearing work outside regular class hours?
 A: A dedicated faculty doubt counter operates Monday to Saturday from 2:30 PM to 4:00 PM. Students can walk in without an appointment to resolve subject doubts.
 
-Q: What is the medium of instruction at VidyaPath Academy?
+Q: What is the medium of instruction at the institute?
 A: All classroom lectures, printed study modules, and Sunday tests are conducted strictly in English.
 
 Q: How often do parents receive progress updates?
@@ -19,8 +19,8 @@ A: Fortnightly attendance and Sunday test score reports are sent to registered p
 Q: Can a student switch from JEE Pinnacle to NEET Sankalp after joining?
 A: Yes, stream switching between JEE Pinnacle and NEET Sankalp is permitted within the first 30 calendar days of the batch start date, with the tuition fee difference adjusted accordingly.
 
-Q: Is there a fee to take the VidyaPath Merit Scholarship Test (VMST)?
-A: Yes, the VMST registration fee is INR 300, which is non-refundable and separate from course admission fees.
+Q: Is there a fee to take the Merit Scholarship Test (MST)?
+A: Yes, the MST registration fee is INR 300, which is non-refundable and separate from course admission fees.
 
 Q: Are calculators allowed during Sunday tests?
 A: No. Scientific or basic calculators and smartwatches are strictly prohibited during all Sunday tests to mirror actual JEE and NEET exam conditions.
