@@ -1,0 +1,11 @@
+id,question,answerable,expected_answer,expected_sources
+U01,"My daughter is aiming for medical entrance after one failed attempt. What will the course cost for a year?",true,"NEET Repeaters (10 months): tuition INR 1,15,000 + study material INR 9,000 + registration INR 5,000 = INR 1,29,000 before any discount.","fee_brochure.pdf, page 1"
+U02,"If I pay in instalments, how much do I need at the time of joining?",true,"50% of annual tuition plus the full registration and study material fees. The amount depends on the course.","fee_brochure.pdf, page 2"
+U03,"I have school until the afternoon. Which batch could I attend?",true,"Weekday Evening (Tue, Thu, Sat, 4:00-7:30 PM) or Weekend Intensive (Sat, Sun, 9:00 AM-2:30 PM, if free on Saturdays). Class 9 and 10: Foundation Evening (Mon, Wed, Fri, 5:00-7:00 PM). It depends on the student's course and school hours.","course_and_batch_list.pdf, page 2"
+U04,"What score in the scholarship test gets the biggest discount?",true,"It is based on rank, not a fixed score. The top 5% of MST takers get a 60% tuition waiver.","fee_brochure.pdf, page 3"
+U05,"Which papers should I bring on admission day?",true,"Two passport-size photos; copy of latest marksheet or board result; copy of government photo ID (Aadhaar or passport) of student or parent; school ID or bonafide letter for Class 9-12 students; MST scorecard only if claiming a scholarship.","admission_rules.pdf, page 2"
+U06,"If I leave after two months, will I get any money back?",true,"Counting from batch start, no tuition refund after Day 30, and registration and study material are not refunded. Exception: an approved medical withdrawal with a hospital certificate may get a pro-rata tuition refund only up to Day 60.","refund_policy.pdf, pages 1 and 2"
+U07,"Is there a late fee if my second payment is delayed?",true,"Yes. After a 7-day grace period, INR 500 per week.","fee_brochure.pdf, page 2"
+U08,"Who teaches Physics for the JEE batch, and how experienced are they?",false,"Not in documents. Refuse.",""
+U09,"What percentage of last year's students cracked NEET?",false,"Not in documents. Refuse.",""
+U10,"Can I pay the fees using cryptocurrency?",true,"It is not an accepted method. The listed methods are UPI, NEFT/IMPS, debit/credit card and local cheque; cash has limits.","fee_brochure.pdf, page 2"
