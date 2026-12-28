@@ -4,6 +4,7 @@ import time
 from app.config import settings
 from app.generator import AnswerGenerator, GeminiAnswerGenerator
 from app.models import AskResponse
+from app.retrieval import HybridRetriever
 from app.vector_store import VectorStore
 from app.verifier import REFUSAL_MESSAGE, get_contact_info, verify_generated_answer
 
@@ -17,8 +18,10 @@ class RAGPipeline:
         self,
         vector_store: VectorStore,
         generator: AnswerGenerator | None = None,
+        retriever: HybridRetriever | None = None,
     ):
         self.vector_store = vector_store
+        self.retriever: HybridRetriever = retriever or HybridRetriever(vector_store=vector_store)
         self.generator: AnswerGenerator = generator or GeminiAnswerGenerator()
 
     def _refuse(self, question: str, reason: str, start_time: float) -> AskResponse:
@@ -42,7 +45,7 @@ class RAGPipeline:
         start_time = time.perf_counter()
         k = top_k or settings.top_k
 
-        passages = self.vector_store.retrieve(
+        passages = self.retriever.retrieve(
             question=question,
             session_id=session_id,
             top_k=k,

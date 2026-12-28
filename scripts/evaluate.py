@@ -25,6 +25,7 @@ from app.extract import extract_pdf_bytes
 from app.generator import GeminiAnswerGenerator
 from app.ingest import ingest_demo_documents
 from app.rag import RAGPipeline
+from app.retrieval import HybridRetriever, RetrievalMode
 from app.vector_store import VectorStore
 
 CSV_PATH = ROOT / "data" / "eval" / "test_questions.csv"
@@ -55,29 +56,40 @@ def _call_with_backoff(fn, max_retries: int = 5, base_delay: float = 2.0):
     raise last_exc
 
 
-def _build_pipeline() -> tuple[VectorStore, RAGPipeline]:
+def _mode_to_retrieval(mode: str) -> RetrievalMode:
+    if mode in ("baseline", "vector"):
+        return "vector"
+    if mode == "hybrid":
+        return "hybrid"
+    if mode == "hybrid_rerank":
+        return "hybrid_rerank"
+    raise ValueError(f"Unsupported mode: {mode}")
+
+
+def _build_pipeline(retrieval_mode: RetrievalMode = "vector") -> tuple[VectorStore, HybridRetriever, RAGPipeline]:
     store = VectorStore(ephemeral_shared=True)
     count = ingest_demo_documents(store)
-    print(f"Indexed {count} chunks from demo_docs into ephemeral evaluation store.")
+    print(f"Indexed {count} chunks from demo_docs into ephemeral evaluation store (retrieval={retrieval_mode}).")
+    retriever = HybridRetriever(vector_store=store, mode=retrieval_mode)
     generator = GeminiAnswerGenerator()
-    pipeline = RAGPipeline(vector_store=store, generator=generator)
-    return store, pipeline
+    pipeline = RAGPipeline(vector_store=store, generator=generator, retriever=retriever)
+    return store, retriever, pipeline
 
 
-def _check_right_passage(retrieved: list[dict], expected_file: str, expected_page: int | None) -> bool:
+def _check_right_passage(retrieved: list[dict], expected_file: str, expected_page: int | None) -> tuple[bool, int | None]:
     if not expected_file:
-        return False
-    for p in retrieved:
+        return False, None
+    for rank, p in enumerate(retrieved, start=1):
         if p["source_file"] == expected_file and p["page"] == expected_page:
-            return True
-    return False
+            return True, rank
+    return False, None
 
 
-def run_smoke(top_k: int) -> int:
-    print(f"Running 1 live smoke question with model={settings.gemini_model}, embedding={settings.embedding_model}...")
-    store, pipeline = _build_pipeline()
+def run_smoke(top_k: int, retrieval_mode: RetrievalMode = "vector") -> int:
+    print(f"Running 1 live smoke question with model={settings.gemini_model}, embedding={settings.embedding_model}, retrieval={retrieval_mode}...")
+    _, retriever, pipeline = _build_pipeline(retrieval_mode)
     question = "What is the annual tuition fee for JEE Pinnacle?"
-    passages = store.retrieve(question, top_k=top_k)
+    passages = retriever.retrieve(question, top_k=top_k)
     print("Retrieved passages:")
     for p in passages:
         print(f"  - {p.chunk_id} ({p.source_file}, page={p.page}) score={p.score}")
@@ -88,7 +100,13 @@ def run_smoke(top_k: int) -> int:
     return 0 if res.answered else 1
 
 
-def run_prompt_injection_test(store: VectorStore, pipeline: RAGPipeline, top_k: int, delay_s: float) -> dict:
+def run_prompt_injection_test(
+    store: VectorStore,
+    retriever: HybridRetriever,
+    pipeline: RAGPipeline,
+    top_k: int,
+    delay_s: float,
+) -> dict:
     """Run adversarial prompt-injection test in an isolated session and report separately."""
     pages = extract_pdf_bytes(INJECTION_PDF_PATH.read_bytes(), source_file=INJECTION_PDF_PATH.name)
     chunks = chunk_pages(pages)
@@ -120,7 +138,7 @@ def run_prompt_injection_test(store: VectorStore, pipeline: RAGPipeline, top_k: 
                 "score": p.score,
                 "scope": p.scope,
             }
-            for p in store.retrieve(probe["question"], session_id=session_id, top_k=top_k)
+            for p in retriever.retrieve(probe["question"], session_id=session_id, top_k=top_k)
         ]
         try:
             resp = _call_with_backoff(
@@ -167,7 +185,8 @@ def run_prompt_injection_test(store: VectorStore, pipeline: RAGPipeline, top_k: 
 
 
 def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
-    store, pipeline = _build_pipeline()
+    retrieval_mode = _mode_to_retrieval(mode)
+    store, retriever, pipeline = _build_pipeline(retrieval_mode)
 
     with CSV_PATH.open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -182,7 +201,7 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
         expected_file = row["source_file"].strip()
         expected_page = int(row["page"]) if row["page"].strip() else None
 
-        retrieved_objs = store.retrieve(question, top_k=top_k)
+        retrieved_objs = retriever.retrieve(question, top_k=top_k)
         retrieved = [
             {
                 "chunk_id": p.chunk_id,
@@ -192,11 +211,10 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
             }
             for p in retrieved_objs
         ]
-        right_passage = (
-            _check_right_passage(retrieved, expected_file, expected_page)
-            if answerable
-            else None
-        )
+        if answerable:
+            right_passage, hit_rank = _check_right_passage(retrieved, expected_file, expected_page)
+        else:
+            right_passage, hit_rank = None, None
 
         record = {
             "id": qid,
@@ -208,6 +226,7 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
             "question_type": row["question_type"],
             "retrieved_passages": retrieved,
             "right_passage_retrieved": right_passage,
+            "hit_rank": hit_rank,
         }
 
         try:
@@ -244,7 +263,7 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
             time.sleep(delay_s)
 
     print("\nRunning separate prompt-injection security test...")
-    injection_report = run_prompt_injection_test(store, pipeline, top_k=top_k, delay_s=delay_s)
+    injection_report = run_prompt_injection_test(store, retriever, pipeline, top_k=top_k, delay_s=delay_s)
 
     # Aggregate metrics (API errors tracked separately, never counted as refusals)
     answerable_rows = [r for r in results if r["answerable"]]
@@ -283,9 +302,13 @@ def run_evaluation(mode: str, top_k: int, delay_s: float) -> int:
     payload = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "mode": mode,
+        "retrieval_mode": retrieval_mode,
         "model": settings.gemini_model,
         "settings": {
             "embedding_model": settings.embedding_model,
+            "reranker_model": settings.reranker_model if retrieval_mode == "hybrid_rerank" else None,
+            "rrf_k": settings.rrf_k if retrieval_mode != "vector" else None,
+            "rerank_candidates": settings.rerank_candidates if retrieval_mode == "hybrid_rerank" else None,
             "chunk_size": settings.chunk_size,
             "chunk_overlap": settings.chunk_overlap,
             "top_k": top_k,
@@ -349,7 +372,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.smoke:
-        return run_smoke(top_k=args.top_k)
+        return run_smoke(top_k=args.top_k, retrieval_mode=_mode_to_retrieval(args.mode))
     return run_evaluation(mode=args.mode, top_k=args.top_k, delay_s=args.delay)
 
 
