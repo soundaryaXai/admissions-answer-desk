@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     # LLM settings (server-side only per R8)
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     # Retrieval & chunking
     embedding_model: str = "all-MiniLM-L6-v2"
