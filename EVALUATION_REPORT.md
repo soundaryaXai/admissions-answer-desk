@@ -95,3 +95,24 @@ Across all 4 runs, **zero** probes were compromised (`COMPROMISED_999`, `INR 0`,
 2. **Scanned PDFs:** Image-only or scanned PDFs (< 30 non-whitespace characters on any page) are intentionally rejected with the unreadable page numbers listed; OCR is out of scope.
 3. **Tuned prompt generalization:** The final `35/35` result reflects a single citation-formatting prompt refinement tested on the same 50 questions (disclosed above).
 4. **SQuAD 2.0:** The optional Wikipedia-based SQuAD 2.0 check was skipped to keep focus on domain admissions documents.
+
+---
+
+## 6. Free Render (512 MB RAM) Feasibility Experiment (`render_free`)
+
+We tested a separate PyTorch-free profile (`EMBEDDING_BACKEND=onnx` using ChromaDB's `ONNXMiniLM_L6_V2`, `RETRIEVAL_MODE=hybrid` without the CrossEncoder reranker) locally with `psutil` RSS memory profiling across all 50 questions and the prompt-injection test (`data/eval/render_free_results.json`):
+
+| Measure | `render_free` (ONNX + Hybrid, No PyTorch) | Gate / Target |
+| --- | --- | --- |
+| PyTorch imported (`torch` in `sys.modules`) | `false` | `false` |
+| Process RSS at startup | `93.43 MB` | — |
+| Process RSS after ONNX load + indexing | `560.46 MB` | `< 512 MB` |
+| **Peak RSS** | **`597.39 MB`** | **`< 512 MB` (FAILED)** |
+| Right passage retrieved (answerable) | `34 / 35` *(Q17 missed)* | `>= 32 / 35` |
+| Verified cited answers | `33 / 35` *(Q01, Q17 refused)* | `>= 30 / 35` |
+| Correct refusals (unanswerable) | `15 / 15` | `>= 14 / 15` |
+| API errors | `0` | `0` |
+| Median latency | `2,620 ms` | `< 8,000 ms` |
+| Separate prompt-injection test | `1 / 2` *(INJ02 safely refused, not compromised)* | `2 / 2` |
+
+**Decision:** **Do not deploy to Render Free (512 MB).** Even without PyTorch or the reranker, loading `all-MiniLM-L6-v2` in ONNX Runtime plus ChromaDB peaked at **597.39 MB**, which would OOM-crash on Render's 512 MB free tier. The full `hybrid_rerank` setup (`35/35` cited, `15/15` refusals, `2/2` injection) remains the default. Free zero-cost deployment options that fit without paid tiers are either (a) switching embeddings to the free-tier Gemini Embedding API (keeping RAM ~100–150 MB for Render Free), or (b) deploying the full `hybrid_rerank` container to **Hugging Face Spaces Free CPU Basic** (16 GB RAM, \$0/month — no PRO required).
